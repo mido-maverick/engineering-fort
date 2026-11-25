@@ -83,7 +83,7 @@ public static class SteelConstructionManual
                 /// </summary>
                 /// <returns>The maximum deflection</returns>
                 public static Length Δmax(ForcePerLength w, Length l, Pressure E, AreaMomentOfInertia I)
-                { 
+                {
                     var eiNewtonSquareMeters = E.Pascals * I.MetersToTheFourth;
                     if (eiNewtonSquareMeters is 0) return Length.Zero;
 

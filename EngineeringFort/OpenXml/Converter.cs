@@ -1,12 +1,12 @@
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
-using SS = DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
-using WP = DocumentFormat.OpenXml.Wordprocessing;
+using Microsoft.Extensions.FileProviders;
 using DRW = DocumentFormat.OpenXml.Drawing;
 using DRWW = DocumentFormat.OpenXml.Drawing.Wordprocessing;
-using Microsoft.Extensions.FileProviders;
+using SS = DocumentFormat.OpenXml.Spreadsheet;
+using WP = DocumentFormat.OpenXml.Wordprocessing;
 
 namespace EngineeringFort.OpenXml;
 
@@ -185,9 +185,9 @@ public class Converter
             "#,##0_" or
             "#,##0_ " or
             "# ##0_" or
-            "# ##0_ " or 
+            "# ##0_ " or
             "0_" or
-            "0_ "=> int.Parse(text.Split('.')[0]),
+            "0_ " => int.Parse(text.Split('.')[0]),
             "0.0_" or
             "0.0_ " or
             "0.00_" or
