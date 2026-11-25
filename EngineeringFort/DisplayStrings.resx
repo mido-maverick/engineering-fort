@@ -150,6 +150,9 @@
   <data name="Beams" xml:space="preserve">
     <value>Beams</value>
   </data>
+  <data name="BeamType" xml:space="preserve">
+    <value>Beam Type</value>
+  </data>
   <data name="BeamTypes" xml:space="preserve">
     <value>Beam Types</value>
   </data>

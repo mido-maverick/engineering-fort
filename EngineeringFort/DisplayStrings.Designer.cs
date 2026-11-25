@@ -160,6 +160,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Beam Type.
+        /// </summary>
+        public static string BeamType {
+            get {
+                return ResourceManager.GetString("BeamType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Beam Types.
         /// </summary>
         public static string BeamTypes {

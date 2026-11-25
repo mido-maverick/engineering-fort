@@ -150,6 +150,9 @@
   <data name="Beams" xml:space="preserve">
     <value>梁</value>
   </data>
+  <data name="BeamType" xml:space="preserve">
+    <value>梁類型</value>
+  </data>
   <data name="BeamTypes" xml:space="preserve">
     <value>梁類型</value>
   </data>
