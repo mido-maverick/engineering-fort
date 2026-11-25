@@ -6,7 +6,9 @@ namespace EngineeringFort.OpenXml;
 /// <summary>
 /// How tall Excel makes a row of wrapped text, estimated from a sheet's column widths and fonts, so
 /// that a viewer showing the stored height — a preview, a phone, LibreOffice — shows every line.
-/// CJK fonts such as 標楷體 set a CJK character an em wide and the rest about half.
+/// CJK fonts such as 標楷體 set a CJK character an em wide and the rest about half. Excel opens a
+/// file at the height it stores, and prints with the printer's metrics, which can wrap a line that
+/// the screen does not: a sheet that cannot spare the line keeps blank lines below its text.
 /// </summary>
 internal sealed class RowHeightEstimator
 {
@@ -30,13 +32,22 @@ internal sealed class RowHeightEstimator
     /// <summary>Excel's width when a sheet sets none.</summary>
     private const double DefaultColumnWidth = 8.43;
 
+    /// <summary>Excel's row height when a sheet sets none, in points.</summary>
+    private const double ExcelDefaultRowHeight = 15;
+
     /// <summary>A half-width character's share of an em.</summary>
     private const double HalfWidth = 0.5;
 
     /// <summary>A line of a CJK font in Excel, in ems: three lines of 8 pt 標楷體 take 33.75 pt.</summary>
     private const double LineHeight = 1.4;
 
-    /// <summary>Row heights go by whole pixels.</summary>
+    /// <summary>
+    /// What Excel does not start a line with, which it carries down with the character before it:
+    /// punctuation and closing brackets and quotes, in code point order.
+    /// </summary>
+    private const string NoLineStart = "!%),.:;?]}、。〉》」』】〕〞！），．：；？］｝～";
+
+    /// <summary>Row heights, and each line of a row, go by whole pixels.</summary>
     private const double HeightStep = 0.75;
 
     /// <summary>The tallest row Excel allows.</summary>
@@ -54,6 +65,7 @@ internal sealed class RowHeightEstimator
     private readonly double[] _fontSizes;
     private readonly uint[] _styleFonts;
     private readonly uint[] _styleIndents;
+    private readonly bool[] _styleCentred;
     private readonly double _defaultFontSize;
     #endregion
 
@@ -64,12 +76,15 @@ internal sealed class RowHeightEstimator
         CellFormat[] formats = [.. styles?.CellFormats?.Elements<CellFormat>() ?? []];
         _styleFonts = [.. formats.Select(format => format.FontId?.Value ?? 0)];
         _styleIndents = [.. formats.Select(format => format.Alignment?.Indent?.Value ?? 0)];
+        _styleCentred = [.. formats.Select(format => format.Alignment?.Vertical?.Value == VerticalAlignmentValues.Center)];
 
         var baseFont = styles?.CellStyleFormats?.Elements<CellFormat>().FirstOrDefault()?.FontId?.Value ?? 0;
         _defaultFontSize = baseFont < _fontSizes.Length ? _fontSizes[baseFont] : DefaultFontSize;
         _pixelsPerUnit = Math.Round(_defaultFontSize / PointsPerPixel * DigitPerEm);
 
-        _defaultWidth = sheet.GetFirstChild<SheetFormatProperties>()?.DefaultColumnWidth?.Value ?? DefaultColumnWidth;
+        var sheetFormat = sheet.GetFirstChild<SheetFormatProperties>();
+        _defaultWidth = sheetFormat?.DefaultColumnWidth?.Value ?? DefaultColumnWidth;
+        DefaultRowHeight = sheetFormat?.DefaultRowHeight?.Value ?? ExcelDefaultRowHeight;
         foreach (var column in sheet.GetFirstChild<Columns>()?.Elements<Column>() ?? [])
         {
             if (column is not { Min.Value: var min, Max.Value: var max, Width.Value: var width }) continue;
@@ -78,20 +93,31 @@ internal sealed class RowHeightEstimator
     }
     #endregion
 
+    #region Properties
+    /// <summary>The height of a row the sheet sets none for, in points.</summary>
+    public double DefaultRowHeight { get; }
+    #endregion
+
     #region Methods
-    /// <summary>The height <paramref name="text"/> needs in the column at <paramref name="column"/>, styled <paramref name="style"/>.</summary>
-    public double Height(int column, uint? style, string text)
+    /// <summary>
+    /// The height <paramref name="text"/> needs in the column at <paramref name="column"/>, styled
+    /// <paramref name="style"/>, and <paramref name="uncentredExtraLines"/> lines more where it wraps
+    /// — a paragraph of it takes more than a line — unless the style centres it vertically.
+    /// </summary>
+    public double Height(int column, uint? style, string text, int uncentredExtraLines = 0)
     {
         if (text.Length is 0) return 0;
 
-        var (size, indent) = style is { } index && index < _styleFonts.Length
-            ? (_styleFonts[index] < _fontSizes.Length ? _fontSizes[_styleFonts[index]] : _defaultFontSize, _styleIndents[index] * IndentPixels)
-            : (_defaultFontSize, 0.0);
+        var (size, indent, centred) = style is { } index && index < _styleFonts.Length
+            ? (_styleFonts[index] < _fontSizes.Length ? _fontSizes[_styleFonts[index]] : _defaultFontSize, _styleIndents[index] * IndentPixels, _styleCentred[index])
+            : (_defaultFontSize, 0.0, false);
         var width = (_widths.GetValueOrDefault(column, _defaultWidth) * _pixelsPerUnit - ColumnPaddingPixels - indent) * PointsPerPixel;
 
-        var lines = text.ReplaceLineEndings("\n").Split('\n').Sum(paragraph => Lines(paragraph, width / size));
-        var height = Math.Ceiling(lines * size * LineHeight / HeightStep) * HeightStep;
-        return Math.Min(height, MaxHeight);
+        var paragraphs = text.ReplaceLineEndings("\n").Split('\n');
+        var lines = paragraphs.Sum(paragraph => Lines(paragraph, width / size));
+        if (!centred && lines > paragraphs.Length) lines += uncentredExtraLines;
+        var line = Math.Ceiling(size * LineHeight / HeightStep) * HeightStep;
+        return Math.Min(lines * line, MaxHeight);
     }
 
     /// <summary>A value as a cell shows it, for <see cref="Height"/>.</summary>
@@ -127,25 +153,44 @@ internal sealed class RowHeightEstimator
         return lines;
     }
 
-    /// <summary>What a line may not break inside: a full-width character alone, or a word with the space after it.</summary>
-    private static IEnumerable<string> Units(string paragraph)
+    /// <summary>
+    /// What a line may not break inside: a full-width character alone, or a word with the space
+    /// after it, either with what <see cref="NoLineStart"/> lists after it.
+    /// </summary>
+    private static List<string> Units(string paragraph)
     {
+        var units = new List<string>();
         var start = 0;
         for (var i = 0; i < paragraph.Length; i++)
         {
-            if (IsFullWidth(paragraph[i]))
+            var c = paragraph[i];
+            if (i == start && units.Count > 0 && NoLineStart.Contains(c))
             {
-                if (i > start) yield return paragraph[start..i];
-                yield return paragraph[i].ToString();
+                units[^1] += c;
                 start = i + 1;
             }
-            else if (paragraph[i] == ' ')
+            else if (IsFullWidth(c))
             {
-                yield return paragraph[start..(i + 1)];
+                if (i > start && NoLineStart.Contains(c))
+                {
+                    // Ends the half-width word before it, as 「CO2，」.
+                    units.Add(paragraph[start..(i + 1)]);
+                }
+                else
+                {
+                    if (i > start) units.Add(paragraph[start..i]);
+                    units.Add(c.ToString());
+                }
+                start = i + 1;
+            }
+            else if (c == ' ')
+            {
+                units.Add(paragraph[start..(i + 1)]);
                 start = i + 1;
             }
         }
-        if (start < paragraph.Length) yield return paragraph[start..];
+        if (start < paragraph.Length) units.Add(paragraph[start..]);
+        return units;
     }
 
     private static double Width(char c) => IsFullWidth(c) ? 1 : HalfWidth;

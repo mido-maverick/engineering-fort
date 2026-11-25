@@ -10,8 +10,16 @@ namespace EngineeringFort.OpenXml;
 /// <param name="Name">The sheet's name, made one Excel takes by <see cref="SpreadsheetNames.SheetName"/>.</param>
 /// <param name="Tokens">Text in the heading rows to replace, and what with.</param>
 /// <param name="Fill">Writes the rows after the headings.</param>
+/// <param name="UncentredExtraLines">
+/// The blank lines a row fitted to its text keeps below text that wraps and is not centred
+/// vertically, for lines the estimate misses; text that does not wrap is rarely wrapped where the
+/// estimate has it in a line. Centred text is left out on the understanding that a template
+/// centres short values — codes, scores, levels — which do not wrap; text that does is cut at
+/// both ends when its row is too short.
+/// </param>
 public sealed record SheetFill(
-    string Template, uint HeaderRows, string Name, IReadOnlyDictionary<string, string> Tokens, Action<TemplateRows> Fill);
+    string Template, uint HeaderRows, string Name, IReadOnlyDictionary<string, string> Tokens, Action<TemplateRows> Fill,
+    int UncentredExtraLines = 0);
 
 /// <summary>
 /// <para>
@@ -23,8 +31,9 @@ public sealed record SheetFill(
 /// <para>
 ///     Every sheet prints at the least of the template sheets' scales, as Excel last worked them
 ///     out, and does not fit itself to the page: fitted, each would scale to its own content, and
-///     the same text would print at different sizes from sheet to sheet. A template sheet no scale
-///     was saved for keeps its own way of fitting. The heading rows repeat on every page; the
+///     the same text would print at different sizes from sheet to sheet. A template sheet that saved
+///     no scale prints at full size, or, fitting itself to its pages, keeps that way of fitting.
+///     The heading rows repeat on every page; the
 ///     template's own sheets are left out.
 /// </para>
 /// </summary>
@@ -60,7 +69,7 @@ public static class SheetTemplate
             return (Part: part, Estimator: new RowHeightEstimator(part.Worksheet, styles));
         });
         var originals = workbookPart.WorksheetParts.ToList();
-        var scale = templates.Values.Select(template => template.Part.Worksheet.GetFirstChild<PageSetup>()?.Scale?.Value).Min();
+        var scale = templates.Values.Select(template => PrintPage.Scale(template.Part.Worksheet)).Min();
         string[] strings = [.. workbookPart.SharedStringTablePart?.SharedStringTable
             .Elements<SharedStringItem>().Select(item => item.InnerText) ?? []];
 
@@ -81,7 +90,8 @@ public static class SheetTemplate
             foreach (var sample in samples) sample.Remove();
             foreach (var cell in data.Elements<Row>().SelectMany(row => row.Elements<Cell>())) FillTokens(cell, strings, fill.Tokens);
 
-            var rows = new TemplateRows(data, samples, fill.HeaderRows + 1, estimator);
+            var pageHeight = PrintPage.RowsHeight(templatePart.Worksheet, fill.HeaderRows, scale, estimator.DefaultRowHeight);
+            var rows = new TemplateRows(data, samples, fill.HeaderRows + 1, estimator, fill.UncentredExtraLines, pageHeight);
             fill.Fill(rows);
             rows.Finish(worksheet, fill.HeaderRows);
 
