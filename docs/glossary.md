@@ -13,6 +13,8 @@
 |建築物|Building||
 |計算|Calculation(s)||
 |懸臂梁|Cantilever Beam||
+|三角架|Cantilever Bracket||
+|檢核|Check||
 |柱|Column||
 |**壓**|Compression||
 |壓應力|Compressive Stress|$\sigma$|
@@ -33,6 +35,7 @@
 |立面圖|Elevation (Drawing)||
 |外部|Exterior||
 |係數|Factor||
+|破壞載重|Failure Load||
 |支撐架|Falsework||
 |樓層|Floor||
 |力|Force|$F$|
@@ -56,6 +59,11 @@
 |西北|Northwest||
 |平面圖|Plan||
 |安全係數|Safety Factor|$\mathit{SF}$|
+|施工架|Scaffold||
+|施工架工程|Scaffolding||
+|交叉拉桿|Scaffolding Cross Brace||
+|斜撐|Scaffolding Diagonal Prop||
+|壁連座|Scaffolding Wall Tie||
 |剖面圖|Section||
 |斷面模數|Section Modulus|$S$|
 |自重|Self-Weight|$W$|

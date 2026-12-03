@@ -180,6 +180,9 @@
   <data name="CantileverBeam" xml:space="preserve">
     <value>懸臂梁</value>
   </data>
+  <data name="CantileverBracket" xml:space="preserve">
+    <value>三角架</value>
+  </data>
   <data name="CantileverLength" xml:space="preserve">
     <value>懸臂長度</value>
   </data>
@@ -254,6 +257,9 @@
   </data>
   <data name="Exterior" xml:space="preserve">
     <value>外部</value>
+  </data>
+  <data name="FailureLoad" xml:space="preserve">
+    <value>破壞載重</value>
   </data>
   <data name="Falsework" xml:space="preserve">
     <value>支撐架</value>
@@ -422,6 +428,21 @@
   </data>
   <data name="SafetyFactor" xml:space="preserve">
     <value>安全係數</value>
+  </data>
+  <data name="Scaffold" xml:space="preserve">
+    <value>施工架</value>
+  </data>
+  <data name="Scaffolding" xml:space="preserve">
+    <value>施工架工程</value>
+  </data>
+  <data name="ScaffoldingCrossBrace" xml:space="preserve">
+    <value>交叉拉桿</value>
+  </data>
+  <data name="ScaffoldingDiagonalProp" xml:space="preserve">
+    <value>斜撐</value>
+  </data>
+  <data name="ScaffoldingWallTie" xml:space="preserve">
+    <value>壁連座</value>
   </data>
   <data name="SectionModulus" xml:space="preserve">
     <value>斷面模數</value>

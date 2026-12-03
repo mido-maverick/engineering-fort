@@ -250,6 +250,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cantilever Bracket.
+        /// </summary>
+        public static string CantileverBracket {
+            get {
+                return ResourceManager.GetString("CantileverBracket", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cantilever Length.
         /// </summary>
         public static string CantileverLength {
@@ -471,6 +480,15 @@ namespace EngineeringFort {
         public static string Exterior {
             get {
                 return ResourceManager.GetString("Exterior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failure Load.
+        /// </summary>
+        public static string FailureLoad {
+            get {
+                return ResourceManager.GetString("FailureLoad", resourceCulture);
             }
         }
         
@@ -975,6 +993,51 @@ namespace EngineeringFort {
         public static string SafetyFactor {
             get {
                 return ResourceManager.GetString("SafetyFactor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scaffold.
+        /// </summary>
+        public static string Scaffold {
+            get {
+                return ResourceManager.GetString("Scaffold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scaffolding.
+        /// </summary>
+        public static string Scaffolding {
+            get {
+                return ResourceManager.GetString("Scaffolding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scaffolding Cross Brace.
+        /// </summary>
+        public static string ScaffoldingCrossBrace {
+            get {
+                return ResourceManager.GetString("ScaffoldingCrossBrace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scaffolding Diagonal Prop.
+        /// </summary>
+        public static string ScaffoldingDiagonalProp {
+            get {
+                return ResourceManager.GetString("ScaffoldingDiagonalProp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scaffolding Wall Tie.
+        /// </summary>
+        public static string ScaffoldingWallTie {
+            get {
+                return ResourceManager.GetString("ScaffoldingWallTie", resourceCulture);
             }
         }
         

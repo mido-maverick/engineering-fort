@@ -180,6 +180,9 @@
   <data name="CantileverBeam" xml:space="preserve">
     <value>Cantilever Beam</value>
   </data>
+  <data name="CantileverBracket" xml:space="preserve">
+    <value>Cantilever Bracket</value>
+  </data>
   <data name="CantileverLength" xml:space="preserve">
     <value>Cantilever Length</value>
   </data>
@@ -254,6 +257,9 @@
   </data>
   <data name="Exterior" xml:space="preserve">
     <value>Exterior</value>
+  </data>
+  <data name="FailureLoad" xml:space="preserve">
+    <value>Failure Load</value>
   </data>
   <data name="Falsework" xml:space="preserve">
     <value>Falsework</value>
@@ -422,6 +428,21 @@
   </data>
   <data name="SafetyFactor" xml:space="preserve">
     <value>Safety Factor</value>
+  </data>
+  <data name="Scaffold" xml:space="preserve">
+    <value>Scaffold</value>
+  </data>
+  <data name="Scaffolding" xml:space="preserve">
+    <value>Scaffolding</value>
+  </data>
+  <data name="ScaffoldingCrossBrace" xml:space="preserve">
+    <value>Scaffolding Cross Brace</value>
+  </data>
+  <data name="ScaffoldingDiagonalProp" xml:space="preserve">
+    <value>Scaffolding Diagonal Prop</value>
+  </data>
+  <data name="ScaffoldingWallTie" xml:space="preserve">
+    <value>Scaffolding Wall Tie</value>
   </data>
   <data name="SectionModulus" xml:space="preserve">
     <value>Section Modulus</value>
