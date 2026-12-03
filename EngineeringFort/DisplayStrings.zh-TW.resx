@@ -507,6 +507,9 @@
   <data name="TensileStress" xml:space="preserve">
     <value>拉應力</value>
   </data>
+  <data name="TestReport" xml:space="preserve">
+    <value>試驗報告</value>
+  </data>
   <data name="Thickness" xml:space="preserve">
     <value>厚度</value>
   </data>

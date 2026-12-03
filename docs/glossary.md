@@ -84,6 +84,7 @@
 |應力|Stress||
 |**拉**|Tension||
 |拉應力|Tensile Stress|$\sigma$|
+|試驗報告|Test Report||
 |傾斜|Tilt||
 |**扭**|Torsion||
 |扭力|Torque||

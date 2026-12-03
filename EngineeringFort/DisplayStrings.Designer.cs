@@ -1232,6 +1232,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Test Report.
+        /// </summary>
+        public static string TestReport {
+            get {
+                return ResourceManager.GetString("TestReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Thickness.
         /// </summary>
         public static string Thickness {
