@@ -22,7 +22,7 @@ public sealed record ElasticBeam(
     Pressure ElasticModulus,
     AreaMomentOfInertia MomentOfInertia,
     IReadOnlyList<ElasticBeam.Support> Supports,
-    IReadOnlyList<ElasticBeam.PointLoad> PointLoads,
+    IReadOnlyList<ElasticBeam.ConcentratedLoad> ConcentratedLoads,
     IReadOnlyList<ElasticBeam.DistributedLoad> DistributedLoads)
 {
     /// <summary>
@@ -38,9 +38,11 @@ public sealed record ElasticBeam(
     /// </summary>
     const double SingularityTolerance = 1e-12;
 
-    /// <summary>Every load added up, point and distributed alike; the reactions add up to its opposite.</summary>
+    /// <summary>
+    /// Every load added up, concentrated and distributed alike; the reactions add up to its opposite.
+    /// </summary>
     public Force TotalLoad => Force.FromNewtons(
-        PointLoads.Sum(load => load.Force.Newtons) + DistributedLoads.Sum(load => load.Resultant.Newtons));
+        ConcentratedLoads.Sum(load => load.Force.Newtons) + DistributedLoads.Sum(load => load.Resultant.Newtons));
 
     /// <summary>What stops the beam being analysed, or <see langword="null"/> when nothing does.</summary>
     public ProblemKind? Problem
@@ -49,7 +51,7 @@ public sealed record ElasticBeam(
         {
             if (!(Span > 0 && ElasticModulus.Pascals > 0 && MomentOfInertia.MetersToTheFourth > 0) ||
                 !Supports.All(support => OnBeam(support.Position)) ||
-                !PointLoads.All(load => OnBeam(load.Position)) ||
+                !ConcentratedLoads.All(load => OnBeam(load.Position)) ||
                 !DistributedLoads.All(load => OnBeam(load.Start) && OnBeam(load.End)))
                 return ProblemKind.InvalidInput;
 
@@ -90,11 +92,11 @@ public sealed record ElasticBeam(
             Assemble(stiffness, loads, 2 * element, nodes[element + 1] - nodes[element], lineLoads[element], Rigidity);
         }
 
-        var pointForces = new double[nodes.Length];
-        foreach (var load in PointLoads)
-            pointForces[NodeAt(nodes, load.Position.Meters)] += load.Force.Newtons;
+        var concentratedForces = new double[nodes.Length];
+        foreach (var load in ConcentratedLoads)
+            concentratedForces[NodeAt(nodes, load.Position.Meters)] += load.Force.Newtons;
         for (var node = 0; node < nodes.Length; node++)
-            loads[2 * node] += pointForces[node];
+            loads[2 * node] += concentratedForces[node];
 
         var restrained = new bool[loads.Length];
         foreach (var support in Supports)
@@ -123,9 +125,9 @@ public sealed record ElasticBeam(
         var (shear, moment) = (0d, 0d);
         for (var element = 0; element < segments.Length; element++)
         {
-            // Crossing a node, its reaction and its point load step the shear by their upward force, and
-            // a counter-clockwise reaction moment takes as much off the sagging moment.
-            shear += supportForces[2 * element] + pointForces[element];
+            // Crossing a node, its reaction and its concentrated load step the shear by their upward force,
+            // and a counter-clockwise reaction moment takes as much off the sagging moment.
+            shear += supportForces[2 * element] + concentratedForces[element];
             moment -= supportForces[2 * element + 1];
 
             var (start, end) = (nodes[element], nodes[element + 1]);
@@ -149,7 +151,7 @@ public sealed record ElasticBeam(
 
     /// <summary>
     /// Both ends and every position anything stands at, in metres and in order, with near-coincident
-    /// ones merged — so each element carries no point load inside it and is either wholly under a
+    /// ones merged — so each element carries no concentrated load inside it and is either wholly under a
     /// distributed load or wholly clear of it.
     /// </summary>
     double[] Nodes(DistributedLoad[] lines)
@@ -159,7 +161,7 @@ public sealed record ElasticBeam(
             0,
             Span,
             .. Supports.Select(support => support.Position.Meters),
-            .. PointLoads.Select(load => load.Position.Meters),
+            .. ConcentratedLoads.Select(load => load.Position.Meters),
             .. lines.SelectMany(load => new[] { load.Start.Meters, load.End.Meters }),
         ]);
 
@@ -324,7 +326,7 @@ public sealed record ElasticBeam(
     public sealed record Support(Length Position, SupportKind Kind = SupportKind.Simple);
 
     /// <param name="Force">Positive upward, so gravity loads are negative.</param>
-    public sealed record PointLoad(Length Position, Force Force);
+    public sealed record ConcentratedLoad(Length Position, Force Force);
 
     /// <summary>
     /// A load per length, varying linearly from <see cref="StartIntensity"/> at <see cref="Start"/> to
