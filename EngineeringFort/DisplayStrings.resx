@@ -201,6 +201,9 @@
   <data name="ColumnTypes" xml:space="preserve">
     <value>Column Types</value>
   </data>
+  <data name="ConcentratedLoad" xml:space="preserve">
+    <value>Concentrated Load</value>
+  </data>
   <data name="Concrete" xml:space="preserve">
     <value>Concrete</value>
   </data>
@@ -320,6 +323,9 @@
   </data>
   <data name="HorizontalSpacing" xml:space="preserve">
     <value>Horizontal Spacing</value>
+  </data>
+  <data name="Impact" xml:space="preserve">
+    <value>Impact</value>
   </data>
   <data name="Interior" xml:space="preserve">
     <value>Interior</value>
@@ -581,5 +587,8 @@
   </data>
   <data name="Window" xml:space="preserve">
     <value>Window</value>
+  </data>
+  <data name="WorkingLoad" xml:space="preserve">
+    <value>Working Load</value>
   </data>
 </root>

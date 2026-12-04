@@ -313,6 +313,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Concentrated Load.
+        /// </summary>
+        public static string ConcentratedLoad {
+            get {
+                return ResourceManager.GetString("ConcentratedLoad", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Concrete.
         /// </summary>
         public static string Concrete {
@@ -672,6 +681,15 @@ namespace EngineeringFort {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Impact.
+        /// </summary>
+        public static string Impact {
+            get {
+                return ResourceManager.GetString("Impact", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Interior.
         /// </summary>
@@ -1453,6 +1471,15 @@ namespace EngineeringFort {
         public static string Window {
             get {
                 return ResourceManager.GetString("Window", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Working Load.
+        /// </summary>
+        public static string WorkingLoad {
+            get {
+                return ResourceManager.GetString("WorkingLoad", resourceCulture);
             }
         }
     }

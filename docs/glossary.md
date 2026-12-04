@@ -18,6 +18,7 @@
 |柱|Column||
 |**壓**|Compression||
 |壓應力|Compressive Stress|$\sigma$|
+|集中載重|Concentrated Load||
 |混凝土|Concrete||
 |連續梁|Continuous Beam||
 |臨界|Critical||
@@ -46,6 +47,7 @@
 |螺桿|Formwork Tie Rod||
 |主梁|Girder||
 |重型支撐架|Heavy-Duty Shoring||
+|衝擊|Impact||
 |內部|Interior||
 |接頭|Joint||
 |櫊柵|Joist||
@@ -95,6 +97,7 @@
 |牆|Wall||
 |西|West||
 |窗|Window||
+|工作載重|Working Load||
 |降伏|Yield||
 
 ## 參考
