@@ -12,7 +12,7 @@ namespace EngineeringFort;
 ///         </item>
 ///         <item>
 ///             <see href="https://glrs.moi.gov.tw/LawContent.aspx?id=GL000143">
-///                 內政部主管法規查詢系統-法規內容-鋼構造建築物鋼結構設計技術規範
+///                 內政部主管法規共用系統-法規內容-鋼構造建築物鋼結構設計技術規範
 ///             </see>
 ///         </item>
 ///     </list>

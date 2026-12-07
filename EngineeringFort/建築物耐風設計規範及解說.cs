@@ -11,7 +11,7 @@ namespace EngineeringFort;
 ///         </item>
 ///         <item>
 ///             <see href="https://glrs.moi.gov.tw/LawContent.aspx?id=GL000670">
-///                 內政部主管法規查詢系統-法規內容-建築物耐風設計規範及解說
+///                 內政部主管法規共用系統-法規內容-建築物耐風設計規範及解說
 ///             </see>
 ///         </item>
 ///     </list>
