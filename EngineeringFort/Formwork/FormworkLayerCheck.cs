@@ -33,8 +33,7 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
 
     public override Pressure Pressure { get => base.Pressure; set => base.Pressure = value; }
 
-    public virtual ForcePerLength UniformlyDistributedLoad => ForcePerLength.FromKilogramsForcePerCentimeter(
-        Pressure.KilogramsForcePerSquareCentimeter * UnitStripWidth.Centimeters);
+    public virtual ForcePerLength UniformlyDistributedLoad => Pressure * UnitStripWidth;
 
     public virtual Torque MaximumBendingMoment => SimpleBeam.UniformlyDistributedLoad.Mmax(UniformlyDistributedLoad, SupportSpacing);
 
@@ -126,8 +125,7 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
 
     public override Pressure Pressure { get => base.Pressure; set => base.Pressure = value; }
 
-    public virtual ForcePerLength UniformlyDistributedLoad => ForcePerLength.FromKilogramsForcePerCentimeter(
-        Pressure.KilogramsForcePerSquareCentimeter * TributaryWidth.Centimeters);
+    public virtual ForcePerLength UniformlyDistributedLoad => Pressure * TributaryWidth;
 
     public virtual BeamCheck? BottomCantileverBeamCheck => Orientation is Orientation.Vertical ? new()
     {
