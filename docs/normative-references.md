@@ -25,4 +25,5 @@
 
 ## 結構
 
+- [建築技術規則建築構造編](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000480)
 - [鋼構造建築物鋼結構設計技術規範](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000143)
