@@ -20,4 +20,16 @@ public static class Aci347
     ///     75 lb/ft² (3.6 kPa): minimum live load where motorized carts are used
     /// </summary>
     public static readonly Pressure MinimumLiveLoadWithMotorizedCarts = Pressure.FromPoundsForcePerSquareFoot(75);
+
+    /// <summary>
+    ///     100 lb/ft² (4.8 kPa): minimum unfactored design load for combined dead and live loads
+    /// </summary>
+    public static readonly Pressure MinimumCombinedLoad = Pressure.FromPoundsForcePerSquareFoot(100);
+
+    /// <summary>
+    ///     125 lb/ft² (6.0 kPa): minimum unfactored design load for combined dead and live loads where motorized
+    ///     carts are used
+    /// </summary>
+    public static readonly Pressure MinimumCombinedLoadWithMotorizedCarts =
+        Pressure.FromPoundsForcePerSquareFoot(125);
 }
