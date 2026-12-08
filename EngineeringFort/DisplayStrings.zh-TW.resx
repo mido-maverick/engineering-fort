@@ -414,6 +414,12 @@
   <data name="Orientation" xml:space="preserve">
     <value>方向</value>
   </data>
+  <data name="Parallel" xml:space="preserve">
+    <value>平行</value>
+  </data>
+  <data name="Perpendicular" xml:space="preserve">
+    <value>垂直</value>
+  </data>
   <data name="Position" xml:space="preserve">
     <value>位置</value>
   </data>

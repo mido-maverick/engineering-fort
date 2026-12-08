@@ -952,6 +952,24 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Parallel.
+        /// </summary>
+        public static string Parallel {
+            get {
+                return ResourceManager.GetString("Parallel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Perpendicular.
+        /// </summary>
+        public static string Perpendicular {
+            get {
+                return ResourceManager.GetString("Perpendicular", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Position.
         /// </summary>
         public static string Position {

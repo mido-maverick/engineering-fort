@@ -414,6 +414,12 @@
   <data name="Orientation" xml:space="preserve">
     <value>Orientation</value>
   </data>
+  <data name="Parallel" xml:space="preserve">
+    <value>Parallel</value>
+  </data>
+  <data name="Perpendicular" xml:space="preserve">
+    <value>Perpendicular</value>
+  </data>
   <data name="Position" xml:space="preserve">
     <value>Position</value>
   </data>

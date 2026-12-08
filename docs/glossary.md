@@ -59,6 +59,8 @@
 |北|North||
 |東北|Northeast||
 |西北|Northwest||
+|平行(於)|Parallel (To)||
+|垂直(於)|Perpendicular (To)||
 |平面圖|Plan||
 |安全係數|Safety Factor|$\mathit{SF}$|
 |施工架|Scaffold||
