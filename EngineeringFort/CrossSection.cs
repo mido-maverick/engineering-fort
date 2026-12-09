@@ -79,4 +79,24 @@ public record class BoxSection : ICrossSection
     /// overall height, since the corners are shared with the flanges; the smaller area is the safe side.
     /// </summary>
     public Area ShearArea => 2 * (Height - 2 * Thickness) * Thickness;
+
+    /// <summary>
+    /// A tube with sharp corners, <paramref name="width"/> wide and <paramref name="depth"/> deep, about the
+    /// axis across its depth: A = BH − bh, I = (BH³ − bh³) / 12 and S = 2I / H, where b = B − 2t and
+    /// h = H − 2t. A formed tube's rounded corners take a little off each, as a steel table prints them.
+    /// </summary>
+    public static BoxSection SharpCornered(Length width, Length depth, Length thickness)
+    {
+        var (b, h) = (width.Meters, depth.Meters);
+        var (bi, hi) = (b - 2 * thickness.Meters, h - 2 * thickness.Meters);
+        var i = (b * Pow(h, 3) - bi * Pow(hi, 3)) / 12;
+        return new()
+        {
+            CrossSectionalArea = Area.FromSquareMeters(b * h - bi * hi),
+            SectionModulus = Volume.FromCubicMeters(2 * i / h),
+            MomentOfInertia = AreaMomentOfInertia.FromMetersToTheFourth(i),
+            Height = depth,
+            Thickness = thickness,
+        };
+    }
 }

@@ -22,6 +22,8 @@ public class BeamCheckTest
     [InlineData("H150×75×5×7", 15 * 0.5)]                       // H·tw, not the 17.85 gross area
     [InlineData("C100×50×5×7.5", 10 * 0.5)]                     // H·tw, not the 11.92 gross area
     [InlineData("□100×100×3.2", 2 * (10 - 2 * 0.32) * 0.32)]    // both webs, clear height
+    [InlineData("□100×100×2.0", 2 * (10 - 2 * 0.2) * 0.2)]
+    [InlineData("□75×125×2.0", 2 * (12.5 - 2 * 0.2) * 0.2)]     // the 125 mm depth
     public void BeamCheck_MaximumShearStress_ShouldAverageOverTheWebOfASteelShape(string name, double shearArea)
     {
         // Arrange — a simple span, so V = wL/2 = 10 × 300 / 2 = 1500 kgf
