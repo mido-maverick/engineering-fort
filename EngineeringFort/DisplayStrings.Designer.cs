@@ -61,6 +61,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Acrow Prop.
+        /// </summary>
+        public static string AcrowProp {
+            get {
+                return ResourceManager.GetString("AcrowProp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Allowable Bending Stress.
         /// </summary>
         public static string AllowableBendingStress {

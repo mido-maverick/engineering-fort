@@ -2,6 +2,7 @@
 
 |中文|英文|符號|
 |-|-|-|
+|可調鋼管支柱|Acrow Prop||
 |容許|Allowable||
 |面積|Area|$A$|
 |軸|Axis||
