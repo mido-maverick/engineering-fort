@@ -13,5 +13,5 @@
 What's included:
 
 - Structural calculations with [type-safe units](https://github.com/angularsen/UnitsNet/)
-- [Regional standards, specifications, and regulations](#法規參考)
+- [Regional standards, specifications, and regulations](docs/normative-references.md)
 - [Document](https://github.com/dotnet/Open-XML-SDK/) utilities
