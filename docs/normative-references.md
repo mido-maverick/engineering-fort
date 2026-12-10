@@ -25,5 +25,9 @@
 
 ## 結構
 
-- [建築技術規則建築構造編](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000480)
-- [鋼構造建築物鋼結構設計技術規範](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000143)
+- [「建築技術規則」建築構造編](https://www.nlma.gov.tw/ch/legislation/regsearch/6174)
+[法規共用系統](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000480)
+- [鋼構造建築物鋼結構設計技術規範](https://www.nlma.gov.tw/ch/legislation/regsearch/7176)
+[法規共用系統](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000143)
+- [建築物混凝土結構設計規範](https://www.nlma.gov.tw/ch/legislation/regsearch/6874)
+[PDF](https://www.nlma.gov.tw/uploads/files/011d9249cac7d6c5547786aa348e352a.pdf)

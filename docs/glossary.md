@@ -105,6 +105,5 @@
 
 ## 參考
 
+- [Normative References](normative-references.md)
 - [樂詞網 土木工程名詞](https://terms.naer.edu.tw/search/?match_type=phrase&query_field=subcategory&query_op=&query_term=土木工程名詞)
-- [建築物混凝土結構設計規範](https://www.nlma.gov.tw/ch/legislation/regsearch/6874)
-[PDF](https://www.nlma.gov.tw/uploads/files/011d9249cac7d6c5547786aa348e352a.pdf)
