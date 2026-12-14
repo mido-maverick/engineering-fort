@@ -100,3 +100,34 @@ public record class BoxSection : ICrossSection
         };
     }
 }
+
+/// <summary>
+/// A round tube (IfcCircleHollowProfileDef, <see cref="Diameter"/> twice its Radius and
+/// <see cref="Thickness"/> its WallThickness).
+/// </summary>
+public record class CircularHollowSection : ICrossSection
+{
+    /// <summary>The outside diameter.</summary>
+    public required Length Diameter { get; init; }
+
+    public required Length Thickness { get; init; }
+
+    Length InsideDiameter => Diameter - 2 * Thickness;
+
+    /// <summary>π(D² − d²) / 4</summary>
+    public Area CrossSectionalArea => PI / 4 * (Diameter * Diameter - InsideDiameter * InsideDiameter);
+
+    /// <summary>2I / D</summary>
+    public Volume SectionModulus => Volume.FromCubicMeters(2 * MomentOfInertia.MetersToTheFourth / Diameter.Meters);
+
+    /// <summary>π(D⁴ − d⁴) / 64</summary>
+    public AreaMomentOfInertia MomentOfInertia => AreaMomentOfInertia.FromMetersToTheFourth(
+        PI / 64 * (Pow(Diameter.Meters, 4) - Pow(InsideDiameter.Meters, 4)));
+
+    /// <summary>√(I / A), the same about every axis.</summary>
+    public Length RadiusOfGyration =>
+        Length.FromMeters(Sqrt(MomentOfInertia.MetersToTheFourth / CrossSectionalArea.SquareMeters));
+
+    /// <summary>Half the tube, since the shear stress in a thin one peaks at twice its average.</summary>
+    public Area ShearArea => CrossSectionalArea / 2;
+}

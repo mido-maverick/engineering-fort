@@ -16,6 +16,7 @@
 |懸臂梁|Cantilever Beam||
 |三角架|Cantilever Bracket||
 |檢核|Check||
+|圓形中空斷面|Circular Hollow Section||
 |柱|Column||
 |**壓**|Compression||
 |壓應力|Compressive Stress|$\sigma$|
@@ -63,6 +64,7 @@
 |平行(於)|Parallel (To)||
 |垂直(於)|Perpendicular (To)||
 |平面圖|Plan||
+|迴轉半徑|Radius of Gyration|$r$|
 |安全係數|Safety Factor|$\mathit{SF}$|
 |施工架|Scaffold||
 |施工架工程|Scaffolding||

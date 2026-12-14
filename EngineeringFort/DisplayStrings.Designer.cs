@@ -295,6 +295,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Circular Hollow Section.
+        /// </summary>
+        public static string CircularHollowSection {
+            get {
+                return ResourceManager.GetString("CircularHollowSection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Column.
         /// </summary>
         public static string Column {
@@ -1002,6 +1011,15 @@ namespace EngineeringFort {
         public static string QuantityCheck {
             get {
                 return ResourceManager.GetString("QuantityCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Radius of Gyration.
+        /// </summary>
+        public static string RadiusOfGyration {
+            get {
+                return ResourceManager.GetString("RadiusOfGyration", resourceCulture);
             }
         }
         

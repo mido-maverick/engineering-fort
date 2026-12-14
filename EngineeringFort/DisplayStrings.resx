@@ -195,6 +195,9 @@
   <data name="CheckStatus" xml:space="preserve">
     <value>Check Status</value>
   </data>
+  <data name="CircularHollowSection" xml:space="preserve">
+    <value>Circular Hollow Section</value>
+  </data>
   <data name="Column" xml:space="preserve">
     <value>Column</value>
   </data>
@@ -431,6 +434,9 @@
   </data>
   <data name="QuantityCheck" xml:space="preserve">
     <value>Quantity Check</value>
+  </data>
+  <data name="RadiusOfGyration" xml:space="preserve">
+    <value>Radius of Gyration</value>
   </data>
   <data name="RectangularCrossSection" xml:space="preserve">
     <value>Rectangular Cross Section</value>

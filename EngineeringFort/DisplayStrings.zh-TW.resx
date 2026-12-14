@@ -195,6 +195,9 @@
   <data name="CheckStatus" xml:space="preserve">
     <value>檢核狀態</value>
   </data>
+  <data name="CircularHollowSection" xml:space="preserve">
+    <value>圓形中空斷面</value>
+  </data>
   <data name="Column" xml:space="preserve">
     <value>柱</value>
   </data>
@@ -431,6 +434,9 @@
   </data>
   <data name="QuantityCheck" xml:space="preserve">
     <value>數值檢核</value>
+  </data>
+  <data name="RadiusOfGyration" xml:space="preserve">
+    <value>迴轉半徑</value>
   </data>
   <data name="RectangularCrossSection" xml:space="preserve">
     <value>矩形斷面</value>
