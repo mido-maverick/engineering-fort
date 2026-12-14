@@ -43,15 +43,4 @@ public record class Steel : IMaterial, Formwork.IFormworkSupportMaterial
     /// </summary>
     public static readonly Steel 鋼結構設計手冊 =
         new() { Fy = Pressure.FromTonnesForcePerSquareCentimeter(2.52) };
-
-    /// <summary>
-    ///     JIS G 3466 STKR400 (CNS 7141 STKR400) cold-formed square and rectangular steel tube:
-    ///     Fy = 245 N/mm² ≈ 2.498 tf/cm², minimum yield point
-    /// </summary>
-    /// <remarks>
-    ///     <see href="https://www.ns-kenzai.co.jp/pdf/a1/a1_4.pdf">
-    ///         日鉄建材: 一般構造用角形鋼管 STKR
-    ///     </see>
-    /// </remarks>
-    public static readonly Steel STKR400 = new() { Fy = Pressure.FromNewtonsPerSquareMillimeter(245) };
 }

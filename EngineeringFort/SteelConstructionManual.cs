@@ -218,7 +218,7 @@ public static class SteelConstructionManual
                         Thickness = Length.FromMillimeters(3.2),
                     },
                     ForcePerLength.FromKilogramsForcePerMeter(9.52),
-                    Steel.STKR400
+                    Cns7141.Stkr400
                 )
             },
             {
