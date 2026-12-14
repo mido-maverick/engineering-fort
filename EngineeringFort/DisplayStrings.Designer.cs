@@ -232,6 +232,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Box Section.
+        /// </summary>
+        public static string BoxSection {
+            get {
+                return ResourceManager.GetString("BoxSection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Building.
         /// </summary>
         public static string Building {
@@ -381,6 +390,15 @@ namespace EngineeringFort {
         public static string CrossSectionalArea {
             get {
                 return ResourceManager.GetString("CrossSectionalArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to C-Section.
+        /// </summary>
+        public static string CSection {
+            get {
+                return ResourceManager.GetString("CSection", resourceCulture);
             }
         }
         
@@ -696,6 +714,15 @@ namespace EngineeringFort {
         public static string HorizontalSpacing {
             get {
                 return ResourceManager.GetString("HorizontalSpacing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to H-Section.
+        /// </summary>
+        public static string HSection {
+            get {
+                return ResourceManager.GetString("HSection", resourceCulture);
             }
         }
         

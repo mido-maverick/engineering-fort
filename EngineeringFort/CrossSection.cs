@@ -46,6 +46,10 @@ public record class HSection : ICrossSection
     public Area ShearArea => Height * WebThickness;
 }
 
+/// <summary>
+/// A channel, its flanges without lips (IfcUShapeProfileDef, <see cref="Height"/> its Depth and
+/// <see cref="WebThickness"/> its WebThickness).
+/// </summary>
 public record class CSection : ICrossSection
 {
     public Area CrossSectionalArea { get; init; }

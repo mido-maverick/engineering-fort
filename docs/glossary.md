@@ -10,11 +10,13 @@
 |基準點|Benchmark||
 |**彎**|Bending||
 |彎矩|Bending Moment|$M$|
+|箱形斷面|Box Section||
 |挫屈|Buckling||
 |建築物|Building||
 |計算|Calculation(s)||
 |懸臂梁|Cantilever Beam||
 |三角架|Cantilever Bracket||
+|槽形斷面|Channel Section||
 |檢核|Check||
 |圓形中空斷面|Circular Hollow Section||
 |柱|Column||
@@ -48,7 +50,9 @@
 |貫材|Formwork Stringer||
 |螺桿|Formwork Tie Rod||
 |主梁|Girder||
+|H形斷面|H-Section||
 |重型支撐架|Heavy-Duty Shoring||
+|I形斷面|I-Section||
 |衝擊|Impact||
 |內部|Interior||
 |接頭|Joint||
@@ -65,6 +69,7 @@
 |垂直(於)|Perpendicular (To)||
 |平面圖|Plan||
 |迴轉半徑|Radius of Gyration|$r$|
+|矩形斷面|Rectangular Cross Section||
 |安全係數|Safety Factor|$\mathit{SF}$|
 |施工架|Scaffold||
 |施工架工程|Scaffolding||
