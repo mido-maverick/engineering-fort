@@ -61,7 +61,7 @@ public class FormworkLayerCheckTest
     {
         // Arrange
         var (name, beam) = SteelConstructionManual.SteelSpecs.Presets.First();
-        var steel = new SteelConstructionManual.SteelSpecs.Steel();
+        var steel = new Steel();
         var check = new FormworkSupportLayerCheck
         {
             FormworkComponent = new FormworkSupport
