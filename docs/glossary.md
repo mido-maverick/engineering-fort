@@ -42,6 +42,7 @@
 |係數|Factor||
 |破壞載重|Failure Load||
 |支撐架|Falsework||
+|撓曲|Flexure||
 |樓層|Floor||
 |力|Force|$F$|
 |模板|Formwork||

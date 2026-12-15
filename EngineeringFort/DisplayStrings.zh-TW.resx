@@ -285,6 +285,9 @@
   <data name="FixedSupport" xml:space="preserve">
     <value>固定</value>
   </data>
+  <data name="Flexure" xml:space="preserve">
+    <value>撓曲</value>
+  </data>
   <data name="Floor" xml:space="preserve">
     <value>樓層</value>
   </data>

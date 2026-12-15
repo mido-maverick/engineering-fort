@@ -565,6 +565,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Flexure.
+        /// </summary>
+        public static string Flexure {
+            get {
+                return ResourceManager.GetString("Flexure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Floor.
         /// </summary>
         public static string Floor {

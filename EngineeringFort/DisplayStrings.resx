@@ -285,6 +285,9 @@
   <data name="FixedSupport" xml:space="preserve">
     <value>Fixed Suppport</value>
   </data>
+  <data name="Flexure" xml:space="preserve">
+    <value>Flexure</value>
+  </data>
   <data name="Floor" xml:space="preserve">
     <value>Floor</value>
   </data>
