@@ -52,11 +52,13 @@
 |主梁|Girder||
 |H形斷面|H-Section||
 |重型支撐架|Heavy-Duty Shoring||
+|水平|Horizontal||
 |I形斷面|I-Section||
 |衝擊|Impact||
 |內部|Interior||
 |接頭|Joint||
 |櫊柵|Joist||
+|側向|Lateral||
 |側壓力|Lateral Pressure||
 |活載重|Live Load|$L_L$|
 |載重|Load|$L$|
@@ -104,6 +106,7 @@
 |標準層|Typical Storey||
 |無支撐長度|Unbraced Length||
 |均佈載重|Uniformly Distributed Load|$w$|
+|垂直|Vertical||
 |牆|Wall||
 |西|West||
 |窗|Window||

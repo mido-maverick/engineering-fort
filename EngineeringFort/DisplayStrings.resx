@@ -366,6 +366,9 @@
   <data name="Label" xml:space="preserve">
     <value>Label</value>
   </data>
+  <data name="Lateral" xml:space="preserve">
+    <value>Lateral</value>
+  </data>
   <data name="LateralPressure" xml:space="preserve">
     <value>Lateral Pressure</value>
   </data>

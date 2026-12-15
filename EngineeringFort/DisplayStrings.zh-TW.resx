@@ -366,6 +366,9 @@
   <data name="Label" xml:space="preserve">
     <value>標籤</value>
   </data>
+  <data name="Lateral" xml:space="preserve">
+    <value>側向</value>
+  </data>
   <data name="LateralPressure" xml:space="preserve">
     <value>側壓力</value>
   </data>

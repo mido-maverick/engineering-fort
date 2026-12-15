@@ -808,6 +808,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Lateral.
+        /// </summary>
+        public static string Lateral {
+            get {
+                return ResourceManager.GetString("Lateral", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lateral Pressure.
         /// </summary>
         public static string LateralPressure {
