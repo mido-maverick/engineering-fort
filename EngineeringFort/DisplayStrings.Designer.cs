@@ -70,11 +70,29 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Allowable Axial Force.
+        /// </summary>
+        public static string AllowableAxialForce {
+            get {
+                return ResourceManager.GetString("AllowableAxialForce", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Allowable Bending Stress.
         /// </summary>
         public static string AllowableBendingStress {
             get {
                 return ResourceManager.GetString("AllowableBendingStress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allowable Compressive Stress.
+        /// </summary>
+        public static string AllowableCompressiveStress {
+            get {
+                return ResourceManager.GetString("AllowableCompressiveStress", resourceCulture);
             }
         }
         
@@ -120,6 +138,24 @@ namespace EngineeringFort {
         public static string Axes {
             get {
                 return ResourceManager.GetString("Axes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Axial.
+        /// </summary>
+        public static string Axial {
+            get {
+                return ResourceManager.GetString("Axial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Axial Force Check.
+        /// </summary>
+        public static string AxialForceCheck {
+            get {
+                return ResourceManager.GetString("AxialForceCheck", resourceCulture);
             }
         }
         
@@ -349,6 +385,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Compression Member Check.
+        /// </summary>
+        public static string CompressionMemberCheck {
+            get {
+                return ResourceManager.GetString("CompressionMemberCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Concentrated Load.
         /// </summary>
         public static string ConcentratedLoad {
@@ -390,6 +435,15 @@ namespace EngineeringFort {
         public static string ContinuousBeamCheck {
             get {
                 return ResourceManager.GetString("ContinuousBeamCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Critical Slenderness Ratio.
+        /// </summary>
+        public static string CriticalSlendernessRatio {
+            get {
+                return ResourceManager.GetString("CriticalSlendernessRatio", resourceCulture);
             }
         }
         
@@ -516,6 +570,15 @@ namespace EngineeringFort {
         public static string East {
             get {
                 return ResourceManager.GetString("East", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Effective Length Factor.
+        /// </summary>
+        public static string EffectiveLengthFactor {
+            get {
+                return ResourceManager.GetString("EffectiveLengthFactor", resourceCulture);
             }
         }
         
@@ -880,6 +943,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Load.
+        /// </summary>
+        public static string Load {
+            get {
+                return ResourceManager.GetString("Load", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Material.
         /// </summary>
         public static string Material {
@@ -975,6 +1047,15 @@ namespace EngineeringFort {
         public static string Measurement {
             get {
                 return ResourceManager.GetString("Measurement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Member.
+        /// </summary>
+        public static string Member {
+            get {
+                return ResourceManager.GetString("Member", resourceCulture);
             }
         }
         
@@ -1304,6 +1385,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Slenderness Ratio.
+        /// </summary>
+        public static string SlendernessRatio {
+            get {
+                return ResourceManager.GetString("SlendernessRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Source.
         /// </summary>
         public static string Source {
@@ -1345,6 +1435,15 @@ namespace EngineeringFort {
         public static string Start {
             get {
                 return ResourceManager.GetString("Start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Steel.
+        /// </summary>
+        public static string Steel {
+            get {
+                return ResourceManager.GetString("Steel", resourceCulture);
             }
         }
         
@@ -1480,6 +1579,15 @@ namespace EngineeringFort {
         public static string UAxes {
             get {
                 return ResourceManager.GetString("UAxes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unbraced Length.
+        /// </summary>
+        public static string UnbracedLength {
+            get {
+                return ResourceManager.GetString("UnbracedLength", resourceCulture);
             }
         }
         

@@ -120,8 +120,14 @@
   <data name="AcrowProp" xml:space="preserve">
     <value>可調鋼管支柱</value>
   </data>
+  <data name="AllowableAxialForce" xml:space="preserve">
+    <value>容許軸力</value>
+  </data>
   <data name="AllowableBendingStress" xml:space="preserve">
     <value>容許彎應力</value>
+  </data>
+  <data name="AllowableCompressiveStress" xml:space="preserve">
+    <value>容許壓應力</value>
   </data>
   <data name="AllowableDeflection" xml:space="preserve">
     <value>容許撓度</value>
@@ -137,6 +143,12 @@
   </data>
   <data name="Axes" xml:space="preserve">
     <value>軸</value>
+  </data>
+  <data name="Axial" xml:space="preserve">
+    <value>軸向</value>
+  </data>
+  <data name="AxialForceCheck" xml:space="preserve">
+    <value>軸力檢核</value>
   </data>
   <data name="Axis" xml:space="preserve">
     <value>軸</value>
@@ -213,6 +225,9 @@
   <data name="ColumnTypes" xml:space="preserve">
     <value>柱類型</value>
   </data>
+  <data name="CompressionMemberCheck" xml:space="preserve">
+    <value>受壓構材檢核</value>
+  </data>
   <data name="ConcentratedLoad" xml:space="preserve">
     <value>集中載重</value>
   </data>
@@ -227,6 +242,9 @@
   </data>
   <data name="ContinuousBeamCheck" xml:space="preserve">
     <value>連續梁檢核</value>
+  </data>
+  <data name="CriticalSlendernessRatio" xml:space="preserve">
+    <value>臨界細長比</value>
   </data>
   <data name="CrossSection" xml:space="preserve">
     <value>斷面</value>
@@ -269,6 +287,9 @@
   </data>
   <data name="East" xml:space="preserve">
     <value>東</value>
+  </data>
+  <data name="EffectiveLengthFactor" xml:space="preserve">
+    <value>有效長度係數</value>
   </data>
   <data name="ElasticModulus" xml:space="preserve">
     <value>彈性模數</value>
@@ -390,6 +411,9 @@
   <data name="LiveLoad" xml:space="preserve">
     <value>活載重</value>
   </data>
+  <data name="Load" xml:space="preserve">
+    <value>載重</value>
+  </data>
   <data name="Material" xml:space="preserve">
     <value>材料</value>
   </data>
@@ -422,6 +446,9 @@
   </data>
   <data name="Measurement" xml:space="preserve">
     <value>測量</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>構材</value>
   </data>
   <data name="MomentOfInertia" xml:space="preserve">
     <value>慣性矩</value>
@@ -531,6 +558,9 @@
   <data name="SlabTypes" xml:space="preserve">
     <value>版類型</value>
   </data>
+  <data name="SlendernessRatio" xml:space="preserve">
+    <value>細長比</value>
+  </data>
   <data name="Source" xml:space="preserve">
     <value>來源</value>
   </data>
@@ -545,6 +575,9 @@
   </data>
   <data name="Start" xml:space="preserve">
     <value>起</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>鋼材</value>
   </data>
   <data name="Storey" xml:space="preserve">
     <value>樓層</value>
@@ -590,6 +623,9 @@
   </data>
   <data name="UAxes" xml:space="preserve">
     <value>U軸</value>
+  </data>
+  <data name="UnbracedLength" xml:space="preserve">
+    <value>無支撐長度</value>
   </data>
   <data name="UniformlyDistributedLoad" xml:space="preserve">
     <value>均佈載重</value>

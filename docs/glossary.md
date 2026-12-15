@@ -5,6 +5,7 @@
 |可調鋼管支柱|Acrow Prop||
 |容許|Allowable||
 |面積|Area|$A$|
+|軸向|Axial||
 |軸|Axis||
 |梁|Beam||
 |基準點|Benchmark||
@@ -64,6 +65,7 @@
 |活載重|Live Load|$L_L$|
 |載重|Load|$L$|
 |測量|Measurement||
+|構材|Member||
 |慣性矩|Moment of Inertia|$I$|
 |北|North||
 |東北|Northeast||

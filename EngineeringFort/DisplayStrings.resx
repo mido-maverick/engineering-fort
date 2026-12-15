@@ -120,8 +120,14 @@
   <data name="AcrowProp" xml:space="preserve">
     <value>Acrow Prop</value>
   </data>
+  <data name="AllowableAxialForce" xml:space="preserve">
+    <value>Allowable Axial Force</value>
+  </data>
   <data name="AllowableBendingStress" xml:space="preserve">
     <value>Allowable Bending Stress</value>
+  </data>
+  <data name="AllowableCompressiveStress" xml:space="preserve">
+    <value>Allowable Compressive Stress</value>
   </data>
   <data name="AllowableDeflection" xml:space="preserve">
     <value>Allowable Deflection</value>
@@ -137,6 +143,12 @@
   </data>
   <data name="Axes" xml:space="preserve">
     <value>Axes</value>
+  </data>
+  <data name="Axial" xml:space="preserve">
+    <value>Axial</value>
+  </data>
+  <data name="AxialForceCheck" xml:space="preserve">
+    <value>Axial Force Check</value>
   </data>
   <data name="Axis" xml:space="preserve">
     <value>Axis</value>
@@ -213,6 +225,9 @@
   <data name="ColumnTypes" xml:space="preserve">
     <value>Column Types</value>
   </data>
+  <data name="CompressionMemberCheck" xml:space="preserve">
+    <value>Compression Member Check</value>
+  </data>
   <data name="ConcentratedLoad" xml:space="preserve">
     <value>Concentrated Load</value>
   </data>
@@ -227,6 +242,9 @@
   </data>
   <data name="ContinuousBeamCheck" xml:space="preserve">
     <value>Continuous Beam Check</value>
+  </data>
+  <data name="CriticalSlendernessRatio" xml:space="preserve">
+    <value>Critical Slenderness Ratio</value>
   </data>
   <data name="CrossSection" xml:space="preserve">
     <value>Cross Section</value>
@@ -269,6 +287,9 @@
   </data>
   <data name="East" xml:space="preserve">
     <value>East</value>
+  </data>
+  <data name="EffectiveLengthFactor" xml:space="preserve">
+    <value>Effective Length Factor</value>
   </data>
   <data name="ElasticModulus" xml:space="preserve">
     <value>Elastic Modulus</value>
@@ -390,6 +411,9 @@
   <data name="LiveLoad" xml:space="preserve">
     <value>Live Load</value>
   </data>
+  <data name="Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
   <data name="Material" xml:space="preserve">
     <value>Material</value>
   </data>
@@ -422,6 +446,9 @@
   </data>
   <data name="Measurement" xml:space="preserve">
     <value>Measurement</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Member</value>
   </data>
   <data name="MomentOfInertia" xml:space="preserve">
     <value>Moment Of Inertia</value>
@@ -531,6 +558,9 @@
   <data name="SlabTypes" xml:space="preserve">
     <value>Slab Types</value>
   </data>
+  <data name="SlendernessRatio" xml:space="preserve">
+    <value>Slenderness Ratio</value>
+  </data>
   <data name="Source" xml:space="preserve">
     <value>Source</value>
   </data>
@@ -545,6 +575,9 @@
   </data>
   <data name="Start" xml:space="preserve">
     <value>Start</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>Steel</value>
   </data>
   <data name="Storey" xml:space="preserve">
     <value>Storey</value>
@@ -590,6 +623,9 @@
   </data>
   <data name="UAxes" xml:space="preserve">
     <value>U Axes</value>
+  </data>
+  <data name="UnbracedLength" xml:space="preserve">
+    <value>Unbraced Length</value>
   </data>
   <data name="UniformlyDistributedLoad" xml:space="preserve">
     <value>Uniformly Distributed Load</value>
