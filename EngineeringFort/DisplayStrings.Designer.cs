@@ -295,6 +295,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Checks Shear.
+        /// </summary>
+        public static string ChecksShear {
+            get {
+                return ResourceManager.GetString("ChecksShear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Check Status.
         /// </summary>
         public static string CheckStatus {
@@ -426,6 +435,15 @@ namespace EngineeringFort {
         public static string DeflectionCheck {
             get {
                 return ResourceManager.GetString("DeflectionCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deflection Load.
+        /// </summary>
+        public static string DeflectionLoad {
+            get {
+                return ResourceManager.GetString("DeflectionLoad", resourceCulture);
             }
         }
         

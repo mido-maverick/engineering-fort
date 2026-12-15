@@ -21,6 +21,17 @@ public record class BeamCheck : Check
 
     public virtual Length AllowableDeflection { get; set; }
 
+    /// <summary>
+    /// The load <see cref="MaximumDeflection"/> is taken under, where it is not <see cref="UniformlyDistributedLoad"/>:
+    /// formwork, for one, is often held to its deflection under dead load alone.
+    /// </summary>
+    public virtual ForcePerLength? DeflectionLoad { get; set; }
+
+    /// <summary>What <see cref="MaximumDeflection"/> is taken under: <see cref="DeflectionLoad"/>, if any.</summary>
+    protected ForcePerLength? DeflectionUniformlyDistributedLoad => DeflectionLoad ?? UniformlyDistributedLoad;
+
+    /// <summary>Whether the shear stress is checked; where not, there is no <see cref="ShearStressCheck"/>.</summary>
+    public virtual bool ChecksShear { get; set; } = true;
 
     public virtual Torque MaximumBendingMoment => (UniformlyDistributedLoad, BeamForm) switch
     {
@@ -86,13 +97,13 @@ public record class BeamCheck : Check
         }
     }
 
-    public virtual QuantityCheck<Pressure> ShearStressCheck => new()
+    public virtual QuantityCheck<Pressure>? ShearStressCheck => ChecksShear ? new()
     {
         Value = MaximumShearStress,
         Limit = AllowableShearStress
-    };
+    } : null;
 
-    public virtual Length MaximumDeflection => (UniformlyDistributedLoad, BeamForm, CrossSection) switch
+    public virtual Length MaximumDeflection => (DeflectionUniformlyDistributedLoad, BeamForm, CrossSection) switch
     {
         (ForcePerLength udl, BeamForm.Simple, ICrossSection cs) =>
             SimpleBeam.UniformlyDistributedLoad.Δmax(udl, Length, ElasticModulus, cs.MomentOfInertia),
@@ -114,7 +125,7 @@ public record class BeamCheck : Check
         get
         {
             yield return BendingStressCheck;
-            yield return ShearStressCheck;
+            if (ShearStressCheck is { } shear) yield return shear;
             yield return DeflectionCheck;
         }
     }

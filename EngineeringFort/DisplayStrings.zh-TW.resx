@@ -195,6 +195,9 @@
   <data name="Check" xml:space="preserve">
     <value>檢核</value>
   </data>
+  <data name="ChecksShear" xml:space="preserve">
+    <value>檢核剪力</value>
+  </data>
   <data name="CheckStatus" xml:space="preserve">
     <value>檢核狀態</value>
   </data>
@@ -239,6 +242,9 @@
   </data>
   <data name="DeflectionCheck" xml:space="preserve">
     <value>撓度檢核</value>
+  </data>
+  <data name="DeflectionLoad" xml:space="preserve">
+    <value>撓度載重</value>
   </data>
   <data name="Depth" xml:space="preserve">
     <value>深度</value>

@@ -195,6 +195,9 @@
   <data name="Check" xml:space="preserve">
     <value>Check</value>
   </data>
+  <data name="ChecksShear" xml:space="preserve">
+    <value>Checks Shear</value>
+  </data>
   <data name="CheckStatus" xml:space="preserve">
     <value>Check Status</value>
   </data>
@@ -239,6 +242,9 @@
   </data>
   <data name="DeflectionCheck" xml:space="preserve">
     <value>Deflection Check</value>
+  </data>
+  <data name="DeflectionLoad" xml:space="preserve">
+    <value>Deflection Load</value>
   </data>
   <data name="Depth" xml:space="preserve">
     <value>Depth</value>

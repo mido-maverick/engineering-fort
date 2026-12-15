@@ -64,4 +64,50 @@ public class BeamCheckTest
         // Assert
         Assert.Equal(1500 / (4.5 * 9), result.KilogramsForcePerSquareCentimeter, 6);
     }
+
+    [Fact]
+    public void BeamCheck_DeflectionLoad_ShouldTakeTheDeflectionOnlyUnderIt()
+    {
+        // Arrange — half the load for the deflection
+        var full = Timber(ForcePerLength.FromKilogramsForcePerCentimeter(10));
+        var beamCheck = full with { DeflectionLoad = ForcePerLength.FromKilogramsForcePerCentimeter(5) };
+
+        // Act
+        var result = beamCheck.MaximumDeflection;
+
+        // Assert
+        Assert.Equal(full.MaximumDeflection.Centimeters / 2, result.Centimeters, 9);
+        Assert.Equal(full.MaximumBendingMoment, beamCheck.MaximumBendingMoment);
+    }
+
+    [Fact]
+    public void BeamCheck_ChecksShearFalse_ShouldLeaveOutTheShearStressCheck()
+    {
+        // Arrange — no shear strength, which would fail a shear check
+        var beamCheck = Timber(ForcePerLength.FromKilogramsForcePerCentimeter(1)) with { ChecksShear = false };
+
+        // Act
+        var result = beamCheck.SubChecks;
+
+        // Assert
+        Assert.Null(beamCheck.ShearStressCheck);
+        Assert.Equal(new ICheck[] { beamCheck.BendingStressCheck, beamCheck.DeflectionCheck }, result);
+        Assert.True(beamCheck.IsValid);
+    }
+
+    /// <summary>A simple 300 cm span of a 4.5 × 9 timber, held to 1 cm, strong enough in bending.</summary>
+    static BeamCheck Timber(ForcePerLength load) => new()
+    {
+        UniformlyDistributedLoad = load,
+        BeamForm = SteelConstructionManual.BeamForm.Simple,
+        Length = Length.FromCentimeters(300),
+        CrossSection = new RectangularCrossSection
+        {
+            Width = Length.FromCentimeters(4.5),
+            Height = Length.FromCentimeters(9),
+        },
+        ElasticModulus = Pressure.FromKilogramsForcePerSquareCentimeter(1e6),
+        AllowableBendingStress = Pressure.FromKilogramsForcePerSquareCentimeter(1000),
+        AllowableDeflection = Length.FromCentimeters(1),
+    };
 }
