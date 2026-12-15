@@ -5,8 +5,8 @@ namespace EngineeringFort.Tests.Formwork;
 public class FormworkVerticalLoadsTest
 {
     static readonly FormworkVerticalLoads Loads = new(
-        ConcreteLoad: Pressure.FromKilogramsForcePerSquareCentimeter(0.12),
         FormworkSelfWeight: Pressure.FromKilogramsForcePerSquareCentimeter(0.005),
+        ConcreteLoad: Pressure.FromKilogramsForcePerSquareCentimeter(0.12),
         ImpactLoad: Pressure.FromKilogramsForcePerSquareCentimeter(0.06),
         LiveLoad: Pressure.FromKilogramsForcePerSquareCentimeter(0.015));
 
