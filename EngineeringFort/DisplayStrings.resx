@@ -216,6 +216,9 @@
   <data name="Concrete" xml:space="preserve">
     <value>Concrete</value>
   </data>
+  <data name="ConcreteLoad" xml:space="preserve">
+    <value>Concrete Load</value>
+  </data>
   <data name="ContinuousBeam" xml:space="preserve">
     <value>Continuous Beam</value>
   </data>
@@ -297,6 +300,9 @@
   <data name="FormworkLayerCheck" xml:space="preserve">
     <value>Formwork Layer Check</value>
   </data>
+  <data name="FormworkSelfWeight" xml:space="preserve">
+    <value>Formwork Self-Weight</value>
+  </data>
   <data name="FormworkSheathing" xml:space="preserve">
     <value>Formwork Sheathing</value>
   </data>
@@ -314,6 +320,9 @@
   </data>
   <data name="FormworkTieRodLayerCheck" xml:space="preserve">
     <value>Formwork Tie Rod Layer Check</value>
+  </data>
+  <data name="FormworkVerticalLoads" xml:space="preserve">
+    <value>Formwork Vertical Loads</value>
   </data>
   <data name="Grid" xml:space="preserve">
     <value>Grid</value>
@@ -341,6 +350,9 @@
   </data>
   <data name="Impact" xml:space="preserve">
     <value>Impact</value>
+  </data>
+  <data name="ImpactLoad" xml:space="preserve">
+    <value>Impact Load</value>
   </data>
   <data name="Interior" xml:space="preserve">
     <value>Interior</value>
@@ -545,6 +557,9 @@
   </data>
   <data name="Tilt" xml:space="preserve">
     <value>Tilt</value>
+  </data>
+  <data name="TotalLoad" xml:space="preserve">
+    <value>Total Load</value>
   </data>
   <data name="TributaryArea" xml:space="preserve">
     <value>Tributary Area</value>

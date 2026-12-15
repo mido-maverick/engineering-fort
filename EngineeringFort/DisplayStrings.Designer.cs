@@ -358,6 +358,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Concrete Load.
+        /// </summary>
+        public static string ConcreteLoad {
+            get {
+                return ResourceManager.GetString("ConcreteLoad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Continuous Beam.
         /// </summary>
         public static string ContinuousBeam {
@@ -601,6 +610,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Formwork Self-Weight.
+        /// </summary>
+        public static string FormworkSelfWeight {
+            get {
+                return ResourceManager.GetString("FormworkSelfWeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Formwork Sheathing.
         /// </summary>
         public static string FormworkSheathing {
@@ -651,6 +669,15 @@ namespace EngineeringFort {
         public static string FormworkTieRodLayerCheck {
             get {
                 return ResourceManager.GetString("FormworkTieRodLayerCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Formwork Vertical Loads.
+        /// </summary>
+        public static string FormworkVerticalLoads {
+            get {
+                return ResourceManager.GetString("FormworkVerticalLoads", resourceCulture);
             }
         }
         
@@ -735,6 +762,15 @@ namespace EngineeringFort {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Impact Load.
+        /// </summary>
+        public static string ImpactLoad {
+            get {
+                return ResourceManager.GetString("ImpactLoad", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Interior.
         /// </summary>
@@ -1345,6 +1381,15 @@ namespace EngineeringFort {
         public static string Tilt {
             get {
                 return ResourceManager.GetString("Tilt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total Load.
+        /// </summary>
+        public static string TotalLoad {
+            get {
+                return ResourceManager.GetString("TotalLoad", resourceCulture);
             }
         }
         

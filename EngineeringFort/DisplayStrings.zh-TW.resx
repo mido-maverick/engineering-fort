@@ -216,6 +216,9 @@
   <data name="Concrete" xml:space="preserve">
     <value>混凝土</value>
   </data>
+  <data name="ConcreteLoad" xml:space="preserve">
+    <value>混凝土載重</value>
+  </data>
   <data name="ContinuousBeam" xml:space="preserve">
     <value>連續梁</value>
   </data>
@@ -297,6 +300,9 @@
   <data name="FormworkLayerCheck" xml:space="preserve">
     <value>模板分層檢核</value>
   </data>
+  <data name="FormworkSelfWeight" xml:space="preserve">
+    <value>模板自重</value>
+  </data>
   <data name="FormworkSheathing" xml:space="preserve">
     <value>襯板</value>
   </data>
@@ -314,6 +320,9 @@
   </data>
   <data name="FormworkTieRodLayerCheck" xml:space="preserve">
     <value>模板螺桿層檢核</value>
+  </data>
+  <data name="FormworkVerticalLoads" xml:space="preserve">
+    <value>模板垂直載重</value>
   </data>
   <data name="Grid" xml:space="preserve">
     <value>網格</value>
@@ -341,6 +350,9 @@
   </data>
   <data name="Impact" xml:space="preserve">
     <value>衝擊</value>
+  </data>
+  <data name="ImpactLoad" xml:space="preserve">
+    <value>衝擊載重</value>
   </data>
   <data name="Interior" xml:space="preserve">
     <value>內部</value>
@@ -545,6 +557,9 @@
   </data>
   <data name="Tilt" xml:space="preserve">
     <value>傾斜</value>
+  </data>
+  <data name="TotalLoad" xml:space="preserve">
+    <value>總載重</value>
   </data>
   <data name="TributaryArea" xml:space="preserve">
     <value>載重面積</value>
