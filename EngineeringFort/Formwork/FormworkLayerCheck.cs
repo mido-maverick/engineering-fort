@@ -1,5 +1,4 @@
 using static EngineeringFort.SteelConstructionManual;
-using static EngineeringFort.SteelConstructionManual.BeamFormulas;
 
 namespace EngineeringFort.Formwork;
 
@@ -14,6 +13,11 @@ public abstract record class FormworkLayerCheck<T> : FormworkLayerCheck where T 
     public virtual T FormworkComponent { get; init; } = new();
 }
 
+/// <summary>
+/// A sheathing checked as a strip <see cref="UnitStripWidth"/> wide: a <see cref="SpanBeamForm"/> beam between the
+/// members behind it and, where given, cantilevering <see cref="CantileverLength"/> past the outer ones.
+/// </summary>
+/// <remarks>Each span is a <see cref="BeamCheck"/>, as each of <see cref="FormworkSupportLayerCheck"/>'s is.</remarks>
 public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkSheathing>
 {
     public override FormworkSheathing FormworkComponent { get => base.FormworkComponent; init => base.FormworkComponent = value; }
@@ -21,6 +25,25 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
     public virtual Length UnitStripWidth { get; set; }
 
     public virtual Length SupportSpacing { get; set; }
+
+    /// <summary>
+    /// From the outer supports to the sheathing's edge; <see langword="null"/> where it ends on them.
+    /// </summary>
+    public virtual Length? CantileverLength { get; set; }
+
+    /// <summary>
+    /// The form of the span between supports; <see langword="null"/> where a single support carries the sheathing,
+    /// so that it has none. Never <see cref="BeamForm.Cantilever"/>: the cantilevers are
+    /// <see cref="CantileverLength"/>'s.
+    /// </summary>
+    public virtual BeamForm? SpanBeamForm
+    {
+        get;
+        set => field = value is BeamForm.Cantilever
+            ? throw new ArgumentOutOfRangeException(
+                nameof(value), value, "A span between supports does not cantilever.")
+            : value;
+    } = BeamForm.Simple;
 
     public virtual Area UnitStripCrossSectionalArea =>
         RectangularCrossSection.CalculateCrossSectionalArea(UnitStripWidth, FormworkComponent.Thickness);
@@ -35,80 +58,50 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
 
     public virtual ForcePerLength UniformlyDistributedLoad => Pressure * UnitStripWidth;
 
-    public virtual Torque MaximumBendingMoment => SimpleBeam.UniformlyDistributedLoad.Mmax(UniformlyDistributedLoad, SupportSpacing);
+    /// <summary>
+    /// The pressure the deflection is taken under, where it is not <see cref="Pressure"/>: formwork, for one, is
+    /// often held to its deflection under dead load alone.
+    /// </summary>
+    public virtual Pressure? DeflectionPressure { get; set; }
 
-    public virtual Pressure MaximumBendingStress
-    {
-        get
-        {
-            try
-            {
-                return Pressure.FromKilogramsForcePerSquareCentimeter(
-                    MaximumBendingMoment.KilogramForceCentimeters /
-                    UnitStripSectionModulus.CubicCentimeters);
-            }
-            catch (ArgumentException)
-            {
-                return new();
-            }
-        }
-    }
-
-    public virtual QuantityCheck<Pressure> BendingStressCheck => new()
-    {
-        Value = MaximumBendingStress,
-        Limit = FormworkComponent.AllowableBendingStress ?? Pressure.Zero
-    };
-
-    public virtual Force MaximumShearForce => SimpleBeam.UniformlyDistributedLoad.Vmax(UniformlyDistributedLoad, SupportSpacing);
+    /// <inheritdoc cref="BeamCheck.ChecksShear"/>
+    public virtual bool ChecksShear { get; set; } = true;
 
     public virtual double ShearStressSafetyFactor { get; set; } = 1;
 
-    public virtual Pressure MaximumShearStress
-    {
-        get
-        {
-            try
-            {
-                return ShearStressSafetyFactor * (MaximumShearForce / (UnitStripWidth * FormworkComponent.Thickness));
-            }
-            catch (ArgumentException)
-            {
-                return new();
-            }
-        }
-    }
-
-    public virtual QuantityCheck<Pressure> ShearStressCheck => new()
-    {
-        Value = MaximumShearStress,
-        Limit = FormworkComponent.AllowableShearStress ?? Pressure.Zero
-    };
-
-    public virtual Length MaximumDeflection => FormworkComponent.ElasticModulus is Pressure elasticModulus ?
-        SimpleBeam.UniformlyDistributedLoad.Δmax(
-            UniformlyDistributedLoad,
-            SupportSpacing,
-            elasticModulus,
-            UnitStripMomentOfInertia) : new();
-
     public virtual Length AllowableDeflection { get; set; }
 
-    public virtual QuantityCheck<Length> DeflectionCheck => new()
-    {
-        Value = MaximumDeflection,
-        Limit = AllowableDeflection
-    };
+    /// <summary>The span between supports; <see langword="null"/> without <see cref="SpanBeamForm"/>.</summary>
+    public virtual BeamCheck? SpanBeamCheck => SpanBeamForm is { } form ? Beam(form, SupportSpacing) : null;
 
-    public override IEnumerable<ICheck> SubChecks
+    public virtual BeamCheck? CantileverBeamCheck =>
+        CantileverLength is { } length ? Beam(BeamForm.Cantilever, length) : null;
+
+    public override IEnumerable<ICheck> SubChecks =>
+        new[] { SpanBeamCheck, CantileverBeamCheck }.OfType<BeamCheck>();
+
+    /// <summary>Not where there is no span to check: neither <see cref="SpanBeamForm"/> nor a cantilever.</summary>
+    public override bool IsValid => SubChecks.Any() && base.IsValid;
+
+    /// <summary>Made anew each time, since the pressure is set on a layer after it is made.</summary>
+    BeamCheck Beam(BeamForm form, Length length) => new()
     {
-        get
+        UniformlyDistributedLoad = UniformlyDistributedLoad,
+        DeflectionLoad = DeflectionPressure * UnitStripWidth,
+        ChecksShear = ChecksShear,
+        BeamForm = form,
+        Length = length,
+        CrossSection = new RectangularCrossSection
         {
-            yield return BendingStressCheck;
-            yield return ShearStressCheck;
-            yield return DeflectionCheck;
-        }
-    }
+            Width = UnitStripWidth,
+            Height = FormworkComponent.Thickness,
+        },
+        ElasticModulus = FormworkComponent.ElasticModulus ?? Pressure.Zero,
+        ShearStressSafetyFactor = ShearStressSafetyFactor,
+        AllowableBendingStress = FormworkComponent.AllowableBendingStress ?? Pressure.Zero,
+        AllowableShearStress = FormworkComponent.AllowableShearStress ?? Pressure.Zero,
+        AllowableDeflection = AllowableDeflection
+    };
 }
 
 public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSupport>

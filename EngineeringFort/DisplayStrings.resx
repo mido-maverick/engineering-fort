@@ -198,6 +198,9 @@
   <data name="CantileverBeam" xml:space="preserve">
     <value>Cantilever Beam</value>
   </data>
+  <data name="CantileverBeamCheck" xml:space="preserve">
+    <value>Cantilever Beam Check</value>
+  </data>
   <data name="CantileverBracket" xml:space="preserve">
     <value>Cantilever Bracket</value>
   </data>
@@ -263,6 +266,9 @@
   </data>
   <data name="DeflectionLoad" xml:space="preserve">
     <value>Deflection Load</value>
+  </data>
+  <data name="DeflectionPressure" xml:space="preserve">
+    <value>Deflection Pressure</value>
   </data>
   <data name="Depth" xml:space="preserve">
     <value>Depth</value>
@@ -575,6 +581,12 @@
   </data>
   <data name="Span" xml:space="preserve">
     <value>Span</value>
+  </data>
+  <data name="SpanBeamCheck" xml:space="preserve">
+    <value>Span Beam Check</value>
+  </data>
+  <data name="SpanBeamForm" xml:space="preserve">
+    <value>Span Beam Form</value>
   </data>
   <data name="Start" xml:space="preserve">
     <value>Start</value>

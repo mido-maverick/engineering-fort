@@ -304,6 +304,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cantilever Beam Check.
+        /// </summary>
+        public static string CantileverBeamCheck {
+            get {
+                return ResourceManager.GetString("CantileverBeamCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cantilever Bracket.
         /// </summary>
         public static string CantileverBracket {
@@ -498,6 +507,15 @@ namespace EngineeringFort {
         public static string DeflectionLoad {
             get {
                 return ResourceManager.GetString("DeflectionLoad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deflection Pressure.
+        /// </summary>
+        public static string DeflectionPressure {
+            get {
+                return ResourceManager.GetString("DeflectionPressure", resourceCulture);
             }
         }
         
@@ -1435,6 +1453,24 @@ namespace EngineeringFort {
         public static string Span {
             get {
                 return ResourceManager.GetString("Span", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Span Beam Check.
+        /// </summary>
+        public static string SpanBeamCheck {
+            get {
+                return ResourceManager.GetString("SpanBeamCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Span Beam Form.
+        /// </summary>
+        public static string SpanBeamForm {
+            get {
+                return ResourceManager.GetString("SpanBeamForm", resourceCulture);
             }
         }
         

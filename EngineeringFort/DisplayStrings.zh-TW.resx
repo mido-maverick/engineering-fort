@@ -198,6 +198,9 @@
   <data name="CantileverBeam" xml:space="preserve">
     <value>懸臂梁</value>
   </data>
+  <data name="CantileverBeamCheck" xml:space="preserve">
+    <value>懸臂梁檢核</value>
+  </data>
   <data name="CantileverBracket" xml:space="preserve">
     <value>三角架</value>
   </data>
@@ -263,6 +266,9 @@
   </data>
   <data name="DeflectionLoad" xml:space="preserve">
     <value>撓度載重</value>
+  </data>
+  <data name="DeflectionPressure" xml:space="preserve">
+    <value>撓度壓力</value>
   </data>
   <data name="Depth" xml:space="preserve">
     <value>深度</value>
@@ -575,6 +581,12 @@
   </data>
   <data name="Span" xml:space="preserve">
     <value>跨</value>
+  </data>
+  <data name="SpanBeamCheck" xml:space="preserve">
+    <value>跨間梁檢核</value>
+  </data>
+  <data name="SpanBeamForm" xml:space="preserve">
+    <value>跨間梁形式</value>
   </data>
   <data name="Start" xml:space="preserve">
     <value>起</value>
