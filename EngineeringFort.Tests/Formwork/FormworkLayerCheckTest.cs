@@ -206,11 +206,37 @@ public class FormworkLayerCheckTest
         };
 
         // Act
-        var beamCheck = check.ContinuousBeamCheck;
+        var beamCheck = check.SpanBeamCheck;
 
         // Assert
         Assert.Same(beam.CrossSection, beamCheck.CrossSection);
         Assert.Equal(steel.E, beamCheck.ElasticModulus);
+    }
+
+    [Fact]
+    public void FormworkSupportLayerCheck_SpanBeamForm_ShouldCheckTheSpanAsIt()
+    {
+        // Arrange
+        var check = SteelJoist() with { SpanBeamForm = BeamForm.Simple };
+
+        // Act
+        var result = check.SpanBeamCheck;
+
+        // Assert
+        Assert.Equal(BeamForm.Simple, result.BeamForm);
+    }
+
+    [Fact]
+    public void FormworkSupportLayerCheck_CantileverSpanBeamForm_ShouldThrow()
+    {
+        // Arrange
+        var check = SteelJoist();
+
+        // Act
+        Action act = () => check.SpanBeamForm = BeamForm.Cantilever;
+
+        // Assert
+        Assert.Throws<ArgumentOutOfRangeException>(act);
     }
 
     [Fact]
@@ -221,12 +247,12 @@ public class FormworkLayerCheckTest
         var halved = check with { DeflectionPressure = check.Pressure / 2 };
 
         // Act
-        var result = halved.ContinuousBeamCheck;
+        var result = halved.SpanBeamCheck;
 
         // Assert
         Assert.Equal(
-            check.ContinuousBeamCheck.MaximumDeflection.Centimeters / 2, result.MaximumDeflection.Centimeters, 9);
-        Assert.Equal(check.ContinuousBeamCheck.MaximumBendingStress, result.MaximumBendingStress);
+            check.SpanBeamCheck.MaximumDeflection.Centimeters / 2, result.MaximumDeflection.Centimeters, 9);
+        Assert.Equal(check.SpanBeamCheck.MaximumBendingStress, result.MaximumBendingStress);
     }
 
     [Fact]
@@ -236,7 +262,7 @@ public class FormworkLayerCheckTest
         var check = SteelJoist() with { ChecksShear = false };
 
         // Act
-        var result = check.ContinuousBeamCheck.ShearStressCheck;
+        var result = check.SpanBeamCheck.ShearStressCheck;
 
         // Assert
         Assert.Null(result);

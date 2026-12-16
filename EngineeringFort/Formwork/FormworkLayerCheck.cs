@@ -123,6 +123,19 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
 
     public virtual Length CantileverLength { get; set; }
 
+    /// <summary>
+    /// The form of the span between supports. Never <see cref="BeamForm.Cantilever"/>: the cantilever is
+    /// <see cref="BottomCantileverBeamCheck"/>'s.
+    /// </summary>
+    public virtual BeamForm SpanBeamForm
+    {
+        get;
+        set => field = value is BeamForm.Cantilever
+            ? throw new ArgumentOutOfRangeException(
+                nameof(value), value, "A span between supports does not cantilever.")
+            : value;
+    } = BeamForm.Continuous;
+
     public override Pressure Pressure { get => base.Pressure; set => base.Pressure = value; }
 
     public virtual ForcePerLength UniformlyDistributedLoad => Pressure * TributaryWidth;
@@ -133,21 +146,16 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
     /// <inheritdoc cref="BeamCheck.ChecksShear"/>
     public virtual bool ChecksShear { get; set; } = true;
 
+    public virtual double ShearStressSafetyFactor { get; set; } = 1;
+
+    /// <summary>The span between supports, as a <see cref="SpanBeamForm"/> beam.</summary>
+    public virtual BeamCheck SpanBeamCheck => Beam(SpanBeamForm, SupportSpacing);
+
     public virtual BeamCheck? BottomCantileverBeamCheck =>
         Orientation is Orientation.Vertical ? Beam(BeamForm.Cantilever, CantileverLength) : null;
 
-    public virtual BeamCheck ContinuousBeamCheck => Beam(BeamForm.Continuous, SupportSpacing);
-
-    public virtual double ShearStressSafetyFactor { get; set; } = 1;
-
-    public override IEnumerable<ICheck> SubChecks
-    {
-        get
-        {
-            if (BottomCantileverBeamCheck is not null) yield return BottomCantileverBeamCheck;
-            yield return ContinuousBeamCheck;
-        }
-    }
+    public override IEnumerable<ICheck> SubChecks =>
+        new[] { SpanBeamCheck, BottomCantileverBeamCheck }.OfType<BeamCheck>();
 
     /// <summary>
     /// The check each of the layer's spans starts from: a <see cref="BeamCheck"/>, or one with formulas of its own.

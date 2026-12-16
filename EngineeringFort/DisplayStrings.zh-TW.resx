@@ -243,9 +243,6 @@
   <data name="ContinuousBeam" xml:space="preserve">
     <value>連續梁</value>
   </data>
-  <data name="ContinuousBeamCheck" xml:space="preserve">
-    <value>連續梁檢核</value>
-  </data>
   <data name="CriticalSlendernessRatio" xml:space="preserve">
     <value>臨界細長比</value>
   </data>

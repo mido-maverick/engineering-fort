@@ -243,9 +243,6 @@
   <data name="ContinuousBeam" xml:space="preserve">
     <value>Continuous Beam</value>
   </data>
-  <data name="ContinuousBeamCheck" xml:space="preserve">
-    <value>Continuous Beam Check</value>
-  </data>
   <data name="CriticalSlendernessRatio" xml:space="preserve">
     <value>Critical Slenderness Ratio</value>
   </data>

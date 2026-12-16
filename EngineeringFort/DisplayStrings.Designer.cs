@@ -439,15 +439,6 @@ namespace EngineeringFort {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Continuous Beam Check.
-        /// </summary>
-        public static string ContinuousBeamCheck {
-            get {
-                return ResourceManager.GetString("ContinuousBeamCheck", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Critical Slenderness Ratio.
         /// </summary>
         public static string CriticalSlendernessRatio {
