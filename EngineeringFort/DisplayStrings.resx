@@ -573,6 +573,9 @@
   <data name="Southwest" xml:space="preserve">
     <value>Southwest</value>
   </data>
+  <data name="Span" xml:space="preserve">
+    <value>Span</value>
+  </data>
   <data name="Start" xml:space="preserve">
     <value>Start</value>
   </data>

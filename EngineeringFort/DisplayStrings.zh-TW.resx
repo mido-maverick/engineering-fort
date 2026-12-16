@@ -573,6 +573,9 @@
   <data name="Southwest" xml:space="preserve">
     <value>西南</value>
   </data>
+  <data name="Span" xml:space="preserve">
+    <value>跨</value>
+  </data>
   <data name="Start" xml:space="preserve">
     <value>起</value>
   </data>

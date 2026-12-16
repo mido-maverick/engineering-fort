@@ -95,6 +95,7 @@
 |東南|Southeast||
 |西南|Southwest||
 |間距|Spacing||
+|跨|Span||
 |勁度|Stiffness||
 |樓層|Storey||
 |強度|Strength|$f$|

@@ -1430,6 +1430,15 @@ namespace EngineeringFort {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Span.
+        /// </summary>
+        public static string Span {
+            get {
+                return ResourceManager.GetString("Span", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start.
         /// </summary>
         public static string Start {
