@@ -83,25 +83,32 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
     /// <summary>Not where there is no span to check: neither <see cref="SpanBeamForm"/> nor a cantilever.</summary>
     public override bool IsValid => SubChecks.Any() && base.IsValid;
 
+    /// <summary>
+    /// The check each of the layer's spans starts from: a <see cref="BeamCheck"/>, or one with formulas of its own.
+    /// </summary>
+    protected virtual BeamCheck NewBeamCheck() => new();
+
     /// <summary>Made anew each time, since the pressure is set on a layer after it is made.</summary>
-    BeamCheck Beam(BeamForm form, Length length) => new()
+    BeamCheck Beam(BeamForm form, Length length)
     {
-        UniformlyDistributedLoad = UniformlyDistributedLoad,
-        DeflectionLoad = DeflectionPressure * UnitStripWidth,
-        ChecksShear = ChecksShear,
-        BeamForm = form,
-        Length = length,
-        CrossSection = new RectangularCrossSection
+        var check = NewBeamCheck();
+        check.UniformlyDistributedLoad = UniformlyDistributedLoad;
+        check.DeflectionLoad = DeflectionPressure * UnitStripWidth;
+        check.ChecksShear = ChecksShear;
+        check.BeamForm = form;
+        check.Length = length;
+        check.CrossSection = new RectangularCrossSection
         {
             Width = UnitStripWidth,
             Height = FormworkComponent.Thickness,
-        },
-        ElasticModulus = FormworkComponent.ElasticModulus ?? Pressure.Zero,
-        ShearStressSafetyFactor = ShearStressSafetyFactor,
-        AllowableBendingStress = FormworkComponent.AllowableBendingStress ?? Pressure.Zero,
-        AllowableShearStress = FormworkComponent.AllowableShearStress ?? Pressure.Zero,
-        AllowableDeflection = AllowableDeflection
-    };
+        };
+        check.ElasticModulus = FormworkComponent.ElasticModulus ?? Pressure.Zero;
+        check.ShearStressSafetyFactor = ShearStressSafetyFactor;
+        check.AllowableBendingStress = FormworkComponent.AllowableBendingStress ?? Pressure.Zero;
+        check.AllowableShearStress = FormworkComponent.AllowableShearStress ?? Pressure.Zero;
+        check.AllowableDeflection = AllowableDeflection;
+        return check;
+    }
 }
 
 public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSupport>
@@ -120,31 +127,16 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
 
     public virtual ForcePerLength UniformlyDistributedLoad => Pressure * TributaryWidth;
 
-    public virtual BeamCheck? BottomCantileverBeamCheck => Orientation is Orientation.Vertical ? new()
-    {
-        UniformlyDistributedLoad = UniformlyDistributedLoad,
-        BeamForm = BeamForm.Cantilever,
-        Length = CantileverLength,
-        CrossSection = FormworkComponent.CrossSection,
-        ElasticModulus = FormworkComponent.ElasticModulus ?? Pressure.Zero,
-        ShearStressSafetyFactor = ShearStressSafetyFactor,
-        AllowableBendingStress = FormworkComponent.AllowableBendingStress ?? Pressure.Zero,
-        AllowableShearStress = FormworkComponent.AllowableShearStress ?? Pressure.Zero,
-        AllowableDeflection = FormworkComponent.AllowableDeflection
-    } : null;
+    /// <inheritdoc cref="FormworkSheathingLayerCheck.DeflectionPressure"/>
+    public virtual Pressure? DeflectionPressure { get; set; }
 
-    public virtual BeamCheck ContinuousBeamCheck => new()
-    {
-        UniformlyDistributedLoad = UniformlyDistributedLoad,
-        BeamForm = BeamForm.Continuous,
-        Length = SupportSpacing,
-        CrossSection = FormworkComponent.CrossSection,
-        ElasticModulus = FormworkComponent.ElasticModulus ?? Pressure.Zero,
-        ShearStressSafetyFactor = ShearStressSafetyFactor,
-        AllowableBendingStress = FormworkComponent.AllowableBendingStress ?? Pressure.Zero,
-        AllowableShearStress = FormworkComponent.AllowableShearStress ?? Pressure.Zero,
-        AllowableDeflection = FormworkComponent.AllowableDeflection
-    };
+    /// <inheritdoc cref="BeamCheck.ChecksShear"/>
+    public virtual bool ChecksShear { get; set; } = true;
+
+    public virtual BeamCheck? BottomCantileverBeamCheck =>
+        Orientation is Orientation.Vertical ? Beam(BeamForm.Cantilever, CantileverLength) : null;
+
+    public virtual BeamCheck ContinuousBeamCheck => Beam(BeamForm.Continuous, SupportSpacing);
 
     public virtual double ShearStressSafetyFactor { get; set; } = 1;
 
@@ -155,6 +147,29 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
             if (BottomCantileverBeamCheck is not null) yield return BottomCantileverBeamCheck;
             yield return ContinuousBeamCheck;
         }
+    }
+
+    /// <summary>
+    /// The check each of the layer's spans starts from: a <see cref="BeamCheck"/>, or one with formulas of its own.
+    /// </summary>
+    protected virtual BeamCheck NewBeamCheck() => new();
+
+    /// <summary>Made anew each time, since the pressure is set on a layer after it is made.</summary>
+    BeamCheck Beam(BeamForm form, Length length)
+    {
+        var check = NewBeamCheck();
+        check.UniformlyDistributedLoad = UniformlyDistributedLoad;
+        check.DeflectionLoad = DeflectionPressure * TributaryWidth;
+        check.ChecksShear = ChecksShear;
+        check.BeamForm = form;
+        check.Length = length;
+        check.CrossSection = FormworkComponent.CrossSection;
+        check.ElasticModulus = FormworkComponent.ElasticModulus ?? Pressure.Zero;
+        check.ShearStressSafetyFactor = ShearStressSafetyFactor;
+        check.AllowableBendingStress = FormworkComponent.AllowableBendingStress ?? Pressure.Zero;
+        check.AllowableShearStress = FormworkComponent.AllowableShearStress ?? Pressure.Zero;
+        check.AllowableDeflection = FormworkComponent.AllowableDeflection;
+        return check;
     }
 }
 

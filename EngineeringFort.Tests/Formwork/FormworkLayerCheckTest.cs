@@ -212,4 +212,95 @@ public class FormworkLayerCheckTest
         Assert.Same(beam.CrossSection, beamCheck.CrossSection);
         Assert.Equal(steel.E, beamCheck.ElasticModulus);
     }
+
+    [Fact]
+    public void FormworkSupportLayerCheck_DeflectionPressure_ShouldTakeTheDeflectionOnlyUnderIt()
+    {
+        // Arrange
+        var check = SteelJoist();
+        var halved = check with { DeflectionPressure = check.Pressure / 2 };
+
+        // Act
+        var result = halved.ContinuousBeamCheck;
+
+        // Assert
+        Assert.Equal(
+            check.ContinuousBeamCheck.MaximumDeflection.Centimeters / 2, result.MaximumDeflection.Centimeters, 9);
+        Assert.Equal(check.ContinuousBeamCheck.MaximumBendingStress, result.MaximumBendingStress);
+    }
+
+    [Fact]
+    public void FormworkSupportLayerCheck_ChecksShearFalse_ShouldLeaveOutTheShearStressCheck()
+    {
+        // Arrange
+        var check = SteelJoist() with { ChecksShear = false };
+
+        // Act
+        var result = check.ContinuousBeamCheck.ShearStressCheck;
+
+        // Assert
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public void FormworkSupportLayerCheck_NewBeamCheck_ShouldStartEachSpan()
+    {
+        // Arrange
+        var check = new OwnFormulasLayerCheck(SteelJoist()) { Orientation = Orientation.Vertical };
+
+        // Act
+        var result = check.SubChecks.ToArray();
+
+        // Assert
+        Assert.Equal(2, result.Length);
+        Assert.All(result, span => Assert.IsType<OwnFormulasBeamCheck>(span));
+    }
+
+    [Fact]
+    public void FormworkSheathingLayerCheck_NewBeamCheck_ShouldStartEachSpan()
+    {
+        // Arrange
+        var check = new OwnFormulasSheathingLayerCheck(Plywood()) { CantileverLength = Length.FromCentimeters(10) };
+
+        // Act
+        var result = check.SubChecks.ToArray();
+
+        // Assert
+        Assert.Equal(2, result.Length);
+        Assert.All(result, span => Assert.IsType<OwnFormulasBeamCheck>(span));
+    }
+
+    static FormworkSupportLayerCheck SteelJoist()
+    {
+        var (name, beam) = SteelConstructionManual.SteelSpecs.Presets.First();
+        return new()
+        {
+            Pressure = Pressure.FromKilogramsForcePerSquareCentimeter(0.1),
+            TributaryWidth = Length.FromCentimeters(40),
+            SupportSpacing = Length.FromCentimeters(90),
+            CantileverLength = Length.FromCentimeters(20),
+            FormworkComponent = new FormworkSupport
+            {
+                Name = name,
+                Material = new Steel(),
+                CrossSection = beam.CrossSection,
+            },
+        };
+    }
+
+    record class OwnFormulasBeamCheck : BeamCheck;
+
+    record class OwnFormulasLayerCheck : FormworkSupportLayerCheck
+    {
+        public OwnFormulasLayerCheck(FormworkSupportLayerCheck original) : base(original) { }
+
+        protected override BeamCheck NewBeamCheck() => new OwnFormulasBeamCheck();
+    }
+
+    record class OwnFormulasSheathingLayerCheck : FormworkSheathingLayerCheck
+    {
+        public OwnFormulasSheathingLayerCheck(FormworkSheathingLayerCheck original) : base(original) { }
+
+        protected override BeamCheck NewBeamCheck() => new OwnFormulasBeamCheck();
+    }
 }
