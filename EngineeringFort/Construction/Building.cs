@@ -29,12 +29,15 @@ public record class Building : ILabelable
 
     public virtual IReadOnlyList<OpeningType> OpeningTypes { get; set; } = [];
 
+    /// <summary>The storey listed under that label; <see langword="null"/> where none is, or the label is empty.</summary>
+    public Storey? Floor(string label) => label.Length == 0 ? null : Floors.FirstOrDefault(f => f.Label == label);
+
     /// <summary>
     /// The storey with the elements it holds: those of the storey it is <see cref="Storey.SameAs"/>, or
     /// its own when it repeats none or the one it names isn't listed.
     /// </summary>
     public Storey Resolve(Storey storey) =>
-        storey.SameAs is { } label && Floors.FirstOrDefault(f => f.Label == label) is { } typical
+        storey.SameAs is { } label && Floor(label) is { } typical
             ? storey with { Columns = typical.Columns, Walls = typical.Walls, Beams = typical.Beams, Slabs = typical.Slabs }
             : storey;
 
@@ -138,7 +141,7 @@ public record class Building : ILabelable
 
     void CheckRepeat(Storey storey, string label, List<string> problems)
     {
-        var typical = Floors.FirstOrDefault(f => f.Label == label);
+        var typical = Floor(label);
         if (label == storey.Label)
             problems.Add($"Storey {storey.Label}: the same as itself.");
         else if (typical is null)

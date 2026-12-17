@@ -117,6 +117,13 @@ public class BuildingTest
         Assert.Equal(["1F wall #1 (RC20): has no length."], Building(wall).Validate());
     }
 
+    [Theory]
+    [InlineData("2F", "2F")]
+    [InlineData("3F", null)]
+    [InlineData("", null)]
+    public void Floor_Label_FindsTheStoreyListedUnderIt(string label, string? expected) =>
+        Assert.Equal(expected, Building().Floor(label)?.Label);
+
     [Fact]
     public void Validate_StoreyNotAboveTheOneBelow_IsFound()
     {
