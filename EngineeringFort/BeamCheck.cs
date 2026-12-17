@@ -5,20 +5,26 @@ namespace EngineeringFort;
 
 public record class BeamCheck : Check
 {
+    [Symbol("w")]
     public virtual ForcePerLength? UniformlyDistributedLoad { get; set; }
 
     public virtual BeamForm BeamForm { get; set; }
 
+    [Symbol("l")]
     public virtual Length Length { get; set; }
 
     public virtual ICrossSection? CrossSection { get; set; }
 
+    [Symbol("E")]
     public virtual Pressure ElasticModulus { get; set; }
 
+    [Symbol("F_b")]
     public virtual Pressure AllowableBendingStress { get; set; }
 
+    [Symbol("F_v")]
     public virtual Pressure AllowableShearStress { get; set; }
 
+    [Symbol("δ_a")]
     public virtual Length AllowableDeflection { get; set; }
 
     /// <summary>
@@ -33,6 +39,7 @@ public record class BeamCheck : Check
     /// <summary>Whether the shear stress is checked; where not, there is no <see cref="ShearStressCheck"/>.</summary>
     public virtual bool ChecksShear { get; set; } = true;
 
+    [Symbol("M")]
     public virtual Torque MaximumBendingMoment => (UniformlyDistributedLoad, BeamForm) switch
     {
         (ForcePerLength udl, BeamForm.Simple) => SimpleBeam.UniformlyDistributedLoad.Mmax(udl, Length),
@@ -44,6 +51,7 @@ public record class BeamCheck : Check
     /// <summary>
     /// Mmax / S
     /// </summary>
+    [Symbol("f_b")]
     public virtual Pressure MaximumBendingStress
     {
         get
@@ -62,12 +70,14 @@ public record class BeamCheck : Check
         }
     }
 
+    [Symbol("f_b")]
     public virtual QuantityCheck<Pressure> BendingStressCheck => new()
     {
         Value = MaximumBendingStress,
         Limit = AllowableBendingStress
     };
 
+    [Symbol("V")]
     public virtual Force MaximumShearForce => (UniformlyDistributedLoad, BeamForm) switch
     {
         (ForcePerLength udl, BeamForm.Simple) => SimpleBeam.UniformlyDistributedLoad.Vmax(udl, Length),
@@ -81,6 +91,7 @@ public record class BeamCheck : Check
     /// <summary>
     /// Vmax / A
     /// </summary>
+    [Symbol("f_v")]
     public virtual Pressure MaximumShearStress
     {
         get
@@ -97,12 +108,14 @@ public record class BeamCheck : Check
         }
     }
 
+    [Symbol("f_v")]
     public virtual QuantityCheck<Pressure>? ShearStressCheck => ChecksShear ? new()
     {
         Value = MaximumShearStress,
         Limit = AllowableShearStress
     } : null;
 
+    [Symbol("δ")]
     public virtual Length MaximumDeflection => (DeflectionUniformlyDistributedLoad, BeamForm, CrossSection) switch
     {
         (ForcePerLength udl, BeamForm.Simple, ICrossSection cs) =>
@@ -114,6 +127,7 @@ public record class BeamCheck : Check
         _ => new(),
     };
 
+    [Symbol("δ")]
     public virtual QuantityCheck<Length> DeflectionCheck => new()
     {
         Value = MaximumDeflection,

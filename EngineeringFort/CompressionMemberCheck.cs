@@ -8,36 +8,46 @@ namespace EngineeringFort;
 /// </summary>
 public record class CompressionMemberCheck : Check
 {
+    [Symbol("P")]
     public virtual Force Load { get; init; }
 
     /// <summary>K; 1 where both ends are pinned.</summary>
+    [Symbol("K")]
     public virtual double EffectiveLengthFactor { get; init; } = 1;
 
+    [Symbol("L")]
     public virtual Length UnbracedLength { get; init; }
 
     /// <summary>The gross area.</summary>
+    [Symbol("A")]
     public virtual Area CrossSectionalArea { get; init; }
 
     /// <summary>
     /// r about the axis the member buckles about, the least of its section's. A section's own moment of inertia is
     /// about its strong axis, so the caller gives r rather than this taking it from there.
     /// </summary>
+    [Symbol("r")]
     public virtual Length RadiusOfGyration { get; init; }
 
     public virtual Steel Steel { get; init; } = new();
 
     /// <summary>KL/r; infinite where there is no radius of gyration, so that nothing is allowed.</summary>
+    [Symbol("KL/r")]
     public virtual double SlendernessRatio => RadiusOfGyration > Length.Zero
         ? 受壓構材.細長比(EffectiveLengthFactor, UnbracedLength, RadiusOfGyration)
         : double.PositiveInfinity;
 
+    [Symbol("C_c")]
     public virtual double CriticalSlendernessRatio => 受壓構材.臨界細長比(Steel.E, Steel.Fy);
 
+    [Symbol("F_a")]
     public virtual Pressure AllowableCompressiveStress =>
         受壓構材.容許壓應力(SlendernessRatio, Steel.E, Steel.Fy);
 
+    [Symbol("P_a")]
     public virtual Force AllowableAxialForce => AllowableCompressiveStress * CrossSectionalArea;
 
+    [Symbol("P")]
     public virtual QuantityCheck<Force> AxialForceCheck => new() { Value = Load, Limit = AllowableAxialForce };
 
     public override IEnumerable<ICheck> SubChecks => [AxialForceCheck];

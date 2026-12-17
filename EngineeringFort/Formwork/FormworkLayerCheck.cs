@@ -4,6 +4,7 @@ namespace EngineeringFort.Formwork;
 
 public abstract record class FormworkLayerCheck : Check
 {
+    [Symbol("p")]
     public virtual Pressure Pressure { get; set; }
 }
 
@@ -22,8 +23,10 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
 {
     public override FormworkSheathing FormworkComponent { get => base.FormworkComponent; init => base.FormworkComponent = value; }
 
+    [Symbol("b")]
     public virtual Length UnitStripWidth { get; set; }
 
+    [Symbol("l")]
     public virtual Length SupportSpacing { get; set; }
 
     /// <summary>
@@ -45,17 +48,21 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
             : value;
     } = BeamForm.Simple;
 
+    [Symbol("A")]
     public virtual Area UnitStripCrossSectionalArea =>
         RectangularCrossSection.CalculateCrossSectionalArea(UnitStripWidth, FormworkComponent.Thickness);
 
+    [Symbol("S")]
     public virtual Volume UnitStripSectionModulus =>
         RectangularCrossSection.CalculateSectionModulus(UnitStripWidth, FormworkComponent.Thickness);
 
+    [Symbol("I")]
     public virtual AreaMomentOfInertia UnitStripMomentOfInertia =>
         RectangularCrossSection.CalculateMomentOfInertia(UnitStripWidth, FormworkComponent.Thickness);
 
     public override Pressure Pressure { get => base.Pressure; set => base.Pressure = value; }
 
+    [Symbol("w")]
     public virtual ForcePerLength UniformlyDistributedLoad => Pressure * UnitStripWidth;
 
     /// <summary>
@@ -69,6 +76,7 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
 
     public virtual double ShearStressSafetyFactor { get; set; } = 1;
 
+    [Symbol("δ_a")]
     public virtual Length AllowableDeflection { get; set; }
 
     /// <summary>The span between supports; <see langword="null"/> without <see cref="SpanBeamForm"/>.</summary>
@@ -119,6 +127,7 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
 
     public virtual Length TributaryWidth { get; set; }
 
+    [Symbol("l")]
     public virtual Length SupportSpacing { get; set; }
 
     public virtual Length CantileverLength { get; set; }
@@ -138,6 +147,7 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
 
     public override Pressure Pressure { get => base.Pressure; set => base.Pressure = value; }
 
+    [Symbol("w")]
     public virtual ForcePerLength UniformlyDistributedLoad => Pressure * TributaryWidth;
 
     /// <inheritdoc cref="FormworkSheathingLayerCheck.DeflectionPressure"/>

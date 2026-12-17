@@ -25,24 +25,35 @@ public record class RectangularCrossSection : ICrossSection
     public static AreaMomentOfInertia CalculateMomentOfInertia(Length w, Length h) => // w * h * h * h / 12
         AreaMomentOfInertia.FromMetersToTheFourth(w.Meters * Pow(h.Meters, 3) / 12);
 
+    [Symbol("b")]
     public Length Width { get; set; }
+    [Symbol("h")]
     public Length Height { get; set; }
+    [Symbol("A")]
     public Area CrossSectionalArea => CalculateCrossSectionalArea(Width, Height);
+    [Symbol("S")]
     public Volume SectionModulus => CalculateSectionModulus(Width, Height);
+    [Symbol("I")]
     public AreaMomentOfInertia MomentOfInertia => CalculateMomentOfInertia(Width, Height);
 }
 
 public record class HSection : ICrossSection
 {
+    [Symbol("A")]
     public Area CrossSectionalArea { get; init; }
+    [Symbol("S")]
     public Volume SectionModulus { get; init; }
+    [Symbol("I")]
     public AreaMomentOfInertia MomentOfInertia { get; init; }
 
+    [Symbol("h")]
     public required Length Height { get; init; }
 
+    [Symbol("t_w")]
     public required Length WebThickness { get; init; }
 
     /// <summary>The area steel's allowable shear stress is set against.</summary>
+    [Symbol("A_w")]
     public Area ShearArea => Height * WebThickness;
 }
 
@@ -52,15 +63,21 @@ public record class HSection : ICrossSection
 /// </summary>
 public record class CSection : ICrossSection
 {
+    [Symbol("A")]
     public Area CrossSectionalArea { get; init; }
+    [Symbol("S")]
     public Volume SectionModulus { get; init; }
+    [Symbol("I")]
     public AreaMomentOfInertia MomentOfInertia { get; init; }
 
+    [Symbol("h")]
     public required Length Height { get; init; }
 
+    [Symbol("t_w")]
     public required Length WebThickness { get; init; }
 
     /// <inheritdoc cref="HSection.ShearArea"/>
+    [Symbol("A_w")]
     public Area ShearArea => Height * WebThickness;
 }
 
@@ -70,18 +87,24 @@ public record class CSection : ICrossSection
 /// </summary>
 public record class BoxSection : ICrossSection
 {
+    [Symbol("A")]
     public Area CrossSectionalArea { get; init; }
+    [Symbol("S")]
     public Volume SectionModulus { get; init; }
+    [Symbol("I")]
     public AreaMomentOfInertia MomentOfInertia { get; init; }
 
+    [Symbol("h")]
     public required Length Height { get; init; }
 
+    [Symbol("t")]
     public required Length Thickness { get; init; }
 
     /// <summary>
     /// Both webs over their clear height between the flanges, 2·(H − 2t)·t. Clear rather than
     /// overall height, since the corners are shared with the flanges; the smaller area is the safe side.
     /// </summary>
+    [Symbol("A_w")]
     public Area ShearArea => 2 * (Height - 2 * Thickness) * Thickness;
 
     /// <summary>
@@ -112,26 +135,33 @@ public record class BoxSection : ICrossSection
 public record class CircularHollowSection : ICrossSection
 {
     /// <summary>The outside diameter.</summary>
+    [Symbol("D")]
     public required Length Diameter { get; init; }
 
+    [Symbol("t")]
     public required Length Thickness { get; init; }
 
     Length InsideDiameter => Diameter - 2 * Thickness;
 
     /// <summary>π(D² − d²) / 4</summary>
+    [Symbol("A")]
     public Area CrossSectionalArea => PI / 4 * (Diameter * Diameter - InsideDiameter * InsideDiameter);
 
     /// <summary>2I / D</summary>
+    [Symbol("S")]
     public Volume SectionModulus => Volume.FromCubicMeters(2 * MomentOfInertia.MetersToTheFourth / Diameter.Meters);
 
     /// <summary>π(D⁴ − d⁴) / 64</summary>
+    [Symbol("I")]
     public AreaMomentOfInertia MomentOfInertia => AreaMomentOfInertia.FromMetersToTheFourth(
         PI / 64 * (Pow(Diameter.Meters, 4) - Pow(InsideDiameter.Meters, 4)));
 
     /// <summary>√(I / A), the same about every axis.</summary>
+    [Symbol("r")]
     public Length RadiusOfGyration =>
         Length.FromMeters(Sqrt(MomentOfInertia.MetersToTheFourth / CrossSectionalArea.SquareMeters));
 
     /// <summary>Half the tube, since the shear stress in a thin one peaks at twice its average.</summary>
+    [Symbol("A_w")]
     public Area ShearArea => CrossSectionalArea / 2;
 }
