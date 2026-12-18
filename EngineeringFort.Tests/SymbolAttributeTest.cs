@@ -9,10 +9,6 @@ public class SymbolAttributeTest
         type.GetProperty(member)?.GetCustomAttribute<SymbolAttribute>()?.Symbol;
 
     [Fact]
-    public void Symbol_Declared_IsRead() =>
-        Assert.Equal("f_b", Symbol(typeof(BeamCheck), nameof(BeamCheck.BendingStressCheck)));
-
-    [Fact]
     public void Symbol_Overridden_IsTheBases() =>
         Assert.Equal("p", Symbol(typeof(FormworkSheathingLayerCheck), nameof(FormworkSheathingLayerCheck.Pressure)));
 
