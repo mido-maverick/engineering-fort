@@ -131,7 +131,7 @@ public class Converter
         var cellNumberFormatId = cellFormat?.NumberFormatId;
         var cellNumberingFormat = cellNumberFormatId is not null ? GetNumberingFormat(cellNumberFormatId) : null;
 
-        var cellText = cell.CellValue?.Text ?? "";
+        var cellText = cell.CellValue?.Text ?? cell.InlineString?.InnerText ?? "";
 
         if (cellDataType is not null)
         {
