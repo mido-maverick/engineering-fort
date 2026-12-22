@@ -6,9 +6,10 @@ namespace EngineeringFort.OpenXml;
 /// <summary>
 /// How tall Excel makes a row of wrapped text, estimated from a sheet's column widths and fonts, so
 /// that a viewer showing the stored height — a preview, a phone, LibreOffice — shows every line.
-/// CJK fonts such as 標楷體 set a CJK character an em wide and the rest about half. Excel opens a
-/// file at the height it stores, and prints with the printer's metrics, which can wrap a line that
-/// the screen does not: a sheet that cannot spare the line keeps blank lines below its text.
+/// CJK fonts such as 標楷體 set a CJK character an em wide and the rest about half. Excel keeps the
+/// height a file stores only where the row is marked custom, and prints with the printer's metrics,
+/// which can wrap a line that the screen does not: a sheet that cannot spare the line keeps blank
+/// lines below its text.
 /// </summary>
 internal sealed class RowHeightEstimator
 {

@@ -73,13 +73,10 @@ public sealed class TemplateRows
         var height = Height(sample, fitText, values);
 
         var row = new Row { RowIndex = Next };
-        if (fitText)
+        if (fitText || _samples[sample].Height is not null)
         {
-            // Not marked custom, so Excel may fit it again and a row edited later grows with its text.
-            row.Height = height;
-        }
-        else if (_samples[sample].Height is not null)
-        {
+            // Excel fits a row not marked custom again as it opens the file, leaving out merged
+            // cells, whose text it then cuts.
             row.Height = height;
             row.CustomHeight = true;
         }

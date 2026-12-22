@@ -202,7 +202,7 @@ public class SheetTemplateTest
         Assert.Equal(SampleHeight, rows[1].Height?.Value);
         var fitted = rows[2].Height?.Value;
         Assert.True(fitted > 3 * DataFontSize, $"{Long.Length} characters take only {fitted} pt.");
-        Assert.Null(rows[2].CustomHeight);
+        Assert.True(rows[2].CustomHeight?.Value);
     }
 
     [Fact]
