@@ -10,16 +10,8 @@ namespace EngineeringFort.OpenXml;
 /// <param name="Name">The sheet's name, made one Excel takes by <see cref="SpreadsheetNames.SheetName"/>.</param>
 /// <param name="Tokens">Text in the heading rows to replace, and what with.</param>
 /// <param name="Fill">Writes the rows after the headings.</param>
-/// <param name="UncentredExtraLines">
-/// The blank lines a row fitted to its text keeps below text that wraps and is not centred
-/// vertically, for lines the estimate misses; text that does not wrap is rarely wrapped where the
-/// estimate has it in a line. Centred text is left out on the understanding that a template
-/// centres short values — codes, scores, levels — which do not wrap; text that does is cut at
-/// both ends when its row is too short.
-/// </param>
 public sealed record SheetFill(
-    string Template, uint HeaderRows, string Name, IReadOnlyDictionary<string, string> Tokens, Action<TemplateRows> Fill,
-    int UncentredExtraLines = 0);
+    string Template, uint HeaderRows, string Name, IReadOnlyDictionary<string, string> Tokens, Action<TemplateRows> Fill);
 
 /// <summary>
 /// <para>
@@ -91,7 +83,7 @@ public static class SheetTemplate
             foreach (var cell in data.Elements<Row>().SelectMany(row => row.Elements<Cell>())) FillTokens(cell, strings, fill.Tokens);
 
             var pageHeight = PrintPage.RowsHeight(templatePart.Worksheet, fill.HeaderRows, scale, estimator.DefaultRowHeight);
-            var rows = new TemplateRows(data, samples, fill.HeaderRows + 1, estimator, fill.UncentredExtraLines, pageHeight);
+            var rows = new TemplateRows(data, samples, fill.HeaderRows + 1, estimator, pageHeight);
             fill.Fill(rows);
             rows.Finish(worksheet, fill.HeaderRows);
 

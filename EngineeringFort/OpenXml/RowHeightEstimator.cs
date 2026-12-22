@@ -8,8 +8,7 @@ namespace EngineeringFort.OpenXml;
 /// that a viewer showing the stored height — a preview, a phone, LibreOffice — shows every line.
 /// CJK fonts such as 標楷體 set a CJK character an em wide and the rest about half. Excel keeps the
 /// height a file stores only where the row is marked custom, and prints with the printer's metrics,
-/// which can wrap a line that the screen does not: a sheet that cannot spare the line keeps blank
-/// lines below its text.
+/// which can wrap a line that the screen does not.
 /// </summary>
 internal sealed class RowHeightEstimator
 {
@@ -69,7 +68,6 @@ internal sealed class RowHeightEstimator
     private readonly double[] _fontSizes;
     private readonly uint[] _styleFonts;
     private readonly uint[] _styleIndents;
-    private readonly bool[] _styleCentred;
     private readonly double _defaultFontSize;
     #endregion
 
@@ -80,7 +78,6 @@ internal sealed class RowHeightEstimator
         CellFormat[] formats = [.. styles?.CellFormats?.Elements<CellFormat>() ?? []];
         _styleFonts = [.. formats.Select(format => format.FontId?.Value ?? 0)];
         _styleIndents = [.. formats.Select(format => format.Alignment?.Indent?.Value ?? 0)];
-        _styleCentred = [.. formats.Select(format => format.Alignment?.Vertical?.Value == VerticalAlignmentValues.Center)];
 
         var baseFont = styles?.CellStyleFormats?.Elements<CellFormat>().FirstOrDefault()?.FontId?.Value ?? 0;
         _defaultFontSize = baseFont < _fontSizes.Length ? _fontSizes[baseFont] : DefaultFontSize;
@@ -105,21 +102,19 @@ internal sealed class RowHeightEstimator
     #region Methods
     /// <summary>
     /// The height <paramref name="text"/> needs in the column at <paramref name="column"/>, styled
-    /// <paramref name="style"/>, and <paramref name="uncentredExtraLines"/> lines more where it wraps
-    /// — a paragraph of it takes more than a line — unless the style centres it vertically.
+    /// <paramref name="style"/>.
     /// </summary>
-    public double Height(int column, uint? style, string text, int uncentredExtraLines = 0)
+    public double Height(int column, uint? style, string text)
     {
         if (text.Length is 0) return 0;
 
-        var (size, indent, centred) = style is { } index && index < _styleFonts.Length
-            ? (_styleFonts[index] < _fontSizes.Length ? _fontSizes[_styleFonts[index]] : _defaultFontSize, _styleIndents[index] * IndentPixels, _styleCentred[index])
-            : (_defaultFontSize, 0.0, false);
+        var (size, indent) = style is { } index && index < _styleFonts.Length
+            ? (_styleFonts[index] < _fontSizes.Length ? _fontSizes[_styleFonts[index]] : _defaultFontSize, _styleIndents[index] * IndentPixels)
+            : (_defaultFontSize, 0.0);
         var width = (_widths.GetValueOrDefault(column, _defaultWidth) * _pixelsPerUnit - ColumnPaddingPixels - indent) * PointsPerPixel;
 
         var paragraphs = text.ReplaceLineEndings("\n").Split('\n');
         var lines = paragraphs.Sum(paragraph => Lines(paragraph, width / size));
-        if (!centred && lines > paragraphs.Length) lines += uncentredExtraLines;
         var line = Math.Ceiling(size * LineHeight / HeightStep) * HeightStep;
         return Math.Min(lines * line, MaxHeight);
     }

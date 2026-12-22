@@ -20,15 +20,9 @@ public class SheetTemplateTest
     private const int FixedSample = 0;
     private const int FittedSample = 1;
     private const uint DataStyle = 1;
-    private const uint CentredStyle = 2;
-
-    /// <summary>The sample rows' column that centres its text vertically; the others do not.</summary>
-    private const int CentredColumn = 1;
 
     /// <summary>A line of <see cref="DataFontSize"/> text, in whole pixels.</summary>
     private const double DataLineHeight = 11.25;
-
-    private const int ExtraLines = 2;
 
     /// <summary>A4's short side, the height of the template's landscape page, in points.</summary>
     private const double PaperHeight = 210 / 25.4 * 72;
@@ -52,12 +46,6 @@ public class SheetTemplateTest
     /// <summary>As <see cref="CommaAfterAFullLine"/>, the comma after a half-width word that ends the line.</summary>
     private const string CommaAfterAHalfWidthWord = "危危危危危AB，危危危危危";
 
-    /// <summary>Eight full-width characters, which wrap to two lines of the template's columns.</summary>
-    private const string Wrapping = "危危危危危危危危";
-
-    /// <summary>Two lines that do not wrap.</summary>
-    private const string TwoParagraphs = "one\ntwo";
-
     private static readonly string Long = new('危', 60);
 
     /// <summary>
@@ -78,10 +66,7 @@ public class SheetTemplateTest
                 new Fills(new Fill(new PatternFill { PatternType = PatternValues.None })),
                 new Borders(new Border()),
                 new CellStyleFormats(new CellFormat { FontId = 0 }),
-                new CellFormats(
-                    new CellFormat { FontId = 0 },
-                    new CellFormat { FontId = 1, ApplyFont = true },
-                    new CellFormat(new Alignment { Vertical = VerticalAlignmentValues.Center }) { FontId = 1, ApplyFont = true, ApplyAlignment = true }));
+                new CellFormats(new CellFormat { FontId = 0 }, new CellFormat { FontId = 1, ApplyFont = true }));
 
             workbookPart.AddNewPart<SharedStringTablePart>().SharedStringTable =
                 new SharedStringTable(new SharedStringItem(new Text($"Title {Token}")));
@@ -104,7 +89,7 @@ public class SheetTemplateTest
         for (var row = 2u; row <= HeaderRows; row++) data.Append(new Row { RowIndex = row });
         for (var row = HeaderRows + 1; row <= HeaderRows + 2; row++)
             data.Append(new Row(Enumerable.Range(0, ColumnCount).Select(column =>
-                new Cell { CellReference = $"{SpreadsheetNames.ColumnName(column)}{row}", StyleIndex = column == CentredColumn ? CentredStyle : DataStyle }))
+                new Cell { CellReference = $"{SpreadsheetNames.ColumnName(column)}{row}", StyleIndex = DataStyle }))
             { RowIndex = row, Height = SampleHeight, CustomHeight = true });
 
         var part = workbookPart.AddNewPart<WorksheetPart>();
@@ -203,29 +188,6 @@ public class SheetTemplateTest
         var fitted = rows[2].Height?.Value;
         Assert.True(fitted > 3 * DataFontSize, $"{Long.Length} characters take only {fitted} pt.");
         Assert.True(rows[2].CustomHeight?.Value);
-    }
-
-    [Fact]
-    public void Write_ShouldKeepExtraLinesBelowUncentredTextThatWraps_Only()
-    {
-        // Arrange
-        var fill = new SheetFill(First, HeaderRows, "One", new Dictionary<string, string>(), rows =>
-        {
-            rows.Add(FittedSample, fitText: true, Wrapping);
-            rows.Add(FittedSample, fitText: true, null, Wrapping);
-            rows.Add(FittedSample, fitText: true, TwoParagraphs);
-            rows.Add(FittedSample, fitText: true, "short");
-        }, ExtraLines);
-
-        // Act
-        using var document = Written([fill]);
-        var rows = Rows(Worksheets(document)[0]);
-
-        // Assert
-        Assert.Equal((2 + ExtraLines) * DataLineHeight, rows[0].Height?.Value);
-        Assert.Equal(2 * DataLineHeight, rows[1].Height?.Value);
-        Assert.Equal(2 * DataLineHeight, rows[2].Height?.Value);
-        Assert.Equal(SampleHeight, rows[3].Height?.Value);
     }
 
     [Theory]

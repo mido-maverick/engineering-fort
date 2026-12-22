@@ -24,7 +24,6 @@ public sealed class TemplateRows
     private readonly uint?[][] _styles;
 
     private readonly RowHeightEstimator _estimator;
-    private readonly int _uncentredExtraLines;
     private readonly double _pageHeight;
     private readonly List<string> _merges = [];
     private readonly List<uint> _breaks = [];
@@ -39,13 +38,12 @@ public sealed class TemplateRows
     /// <see cref="double.PositiveInfinity"/> where it is not known.
     /// </param>
     internal TemplateRows(
-        SheetData data, IReadOnlyList<Row> samples, uint firstRow, RowHeightEstimator estimator, int uncentredExtraLines, double pageHeight)
+        SheetData data, IReadOnlyList<Row> samples, uint firstRow, RowHeightEstimator estimator, double pageHeight)
     {
         _data = data;
         _samples = samples;
         _styles = [.. samples.Select(sample => sample.Elements<Cell>().Select(cell => cell.StyleIndex?.Value).ToArray())];
         _estimator = estimator;
-        _uncentredExtraLines = uncentredExtraLines;
         _pageHeight = pageHeight;
         Next = firstRow;
     }
@@ -63,9 +61,8 @@ public sealed class TemplateRows
     /// <summary>
     /// A row styled as the template's <paramref name="sample"/>th row after the headings, a value
     /// to a column from the first; the columns left over are empty. It is as tall as that row, or,
-    /// with <paramref name="fitText"/>, taller where its text needs more lines, with the sheet's
-    /// <see cref="SheetFill.UncentredExtraLines"/> below text that wraps, not centred vertically. Strings are written
-    /// as text and integers as numbers. Answers the row's number.
+    /// with <paramref name="fitText"/>, taller where its text needs more lines. Strings are
+    /// written as text and integers as numbers. Answers the row's number.
     /// </summary>
     public uint Add(int sample, bool fitText, params object?[] values)
     {
@@ -100,7 +97,7 @@ public sealed class TemplateRows
         if (!fitText) return floor ?? _estimator.DefaultRowHeight;
 
         return Enumerable.Range(0, values.Length)
-            .Select(column => _estimator.Height(column, styles[column], RowHeightEstimator.Text(values[column]), _uncentredExtraLines))
+            .Select(column => _estimator.Height(column, styles[column], RowHeightEstimator.Text(values[column])))
             .Append(floor ?? 0)
             .Max() is > 0 and var fitted ? fitted : _estimator.DefaultRowHeight;
     }
