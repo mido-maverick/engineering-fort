@@ -19,8 +19,11 @@ internal sealed class RowHeightEstimator
     /// <summary>A column's width unit is its default font's digit, about half an em: Calibri 11's is 7 px.</summary>
     private const double DigitPerEm = 0.5;
 
-    /// <summary>The margin a column keeps beside its text, in pixels (ECMA-376 §18.3.1.13).</summary>
-    private const double ColumnPaddingPixels = 5;
+    /// <summary>
+    /// What a column leaves beside its text, in pixels: the 5 of ECMA-376 §18.3.1.13, and 3 more
+    /// that Excel wraps short of, found by fitting some 700 rows of 9 pt 標楷體 to their text in it.
+    /// </summary>
+    private const double ColumnPaddingPixels = 8;
 
     /// <summary>
     /// What one level of a cell's indent takes from its text, in pixels: about a character of the

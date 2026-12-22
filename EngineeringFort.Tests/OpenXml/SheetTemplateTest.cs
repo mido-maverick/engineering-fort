@@ -13,7 +13,7 @@ public class SheetTemplateTest
     private const uint HeaderRows = 2;
     private const int ColumnCount = 3;
     private const double SampleHeight = 13.5;
-    private const double ColumnWidth = 10;
+    private const double ColumnWidth = 10.5;
     private const double DataFontSize = 8;
     private const uint FirstScale = 98;
     private const uint SecondScale = 97;
