@@ -30,11 +30,10 @@ public record class StructuralAnalysisModel
         foreach (var label in Repeated(Members.Select(m => m.Label)))
             problems.Add($"Member {label} is listed more than once.");
 
-        var located = Connections.Where(c => At(c) is not null).ToList();
-        for (var a = 0; a < located.Count; a++)
-            for (var b = a + 1; b < located.Count; b++)
-                if (Distance(At(located[a])!.Value, At(located[b])!.Value) <= Building.Tolerance.Meters)
-                    problems.Add($"Connections {located[a].Label} and {located[b].Label} are at one point.");
+        for (var a = 0; a < Connections.Count; a++)
+            for (var b = a + 1; b < Connections.Count; b++)
+                if (At(Connections[a]) is { } p && At(Connections[b]) is { } q && Distance(p, q) <= Building.Tolerance.Meters)
+                    problems.Add($"Connections {Connections[a].Label} and {Connections[b].Label} are at one point.");
 
         var connections = ByLabel();
         var joined = new List<StructuralCurveMember>();
@@ -74,11 +73,11 @@ public record class StructuralAnalysisModel
     {
         var warnings = new List<string>();
         var connections = ByLabel();
-        var drawn = Members
-            .Select(m => (Member: m, From: connections.GetValueOrDefault(m.Start) is { } s ? At(s) : null, To: connections.GetValueOrDefault(m.End) is { } e ? At(e) : null))
-            .Where(m => m.From is not null && m.To is not null)
-            .Select(m => (m.Member, From: m.From!.Value, To: m.To!.Value))
-            .ToList();
+        var drawn = new List<(StructuralCurveMember Member, Vector From, Vector To)>();
+        foreach (var member in Members)
+            if (connections.GetValueOrDefault(member.Start) is { } start && At(start) is { } from &&
+                connections.GetValueOrDefault(member.End) is { } end && At(end) is { } to)
+                drawn.Add((member, from, to));
 
         foreach (var (member, from, to) in drawn)
             if (Distance(from, to) is > 0 and var length && length < ShortMember.Meters && length > Building.Tolerance.Meters)

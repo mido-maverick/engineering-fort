@@ -46,8 +46,9 @@ public class BuildingTest
         var (point, problem) = Building().Locate(Grid("2", "B", -10, 25));
 
         Assert.Null(problem);
-        Assert.Equal(590, point!.Value.X.Centimeters, 6);
-        Assert.Equal(525, point.Value.Y.Centimeters, 6);
+        var located = Assert.IsType<CartesianPoint>(point);
+        Assert.Equal(590, located.X.Centimeters, 6);
+        Assert.Equal(525, located.Y.Centimeters, 6);
     }
 
     [Fact]

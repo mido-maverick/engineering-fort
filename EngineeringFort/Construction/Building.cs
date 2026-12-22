@@ -97,8 +97,8 @@ public record class Building : ILabelable
             var storey = Floors[i];
             if (storey.Elevation is not null)
             {
-                if (storey.Elevation - below?.Elevation <= Tolerance)
-                    problems.Add($"Storey {storey.Label} is not above {below!.Label}.");
+                if (below is not null && storey.Elevation - below.Elevation <= Tolerance)
+                    problems.Add($"Storey {storey.Label} is not above {below.Label}.");
                 below = storey;
             }
             if (storey.SameAs is { } label)
@@ -219,11 +219,9 @@ public record class Building : ILabelable
         // another beam. A support of unknown size may carry it, so only known sizes can rule one out.
         var posts = storey.Columns.Concat(under?.Columns ?? [])
             .Select(c => (Column: c, At: Locate(c.Position).Point))
-            .Where(c => c.At is not null)
             .ToList();
         var bearingWalls = storey.Walls.Concat(under?.Walls ?? [])
             .Select(w => (Wall: w, Start: Locate(w.Start).Point, End: Locate(w.End).Point))
-            .Where(w => w.Start is not null && w.End is not null)
             .ToList();
         for (var i = 0; i < beams.Count; i++)
         {
@@ -232,8 +230,9 @@ public record class Building : ILabelable
             foreach (var (which, p) in new[] { ("start", start), ("end", end) })
             {
                 var rests =
-                    posts.Any(c => OnSection(p, c.At!.Value, c.Column.Rotation, types.Columns.GetValueOrDefault(c.Column.Type))) ||
-                    bearingWalls.Any(w => OnLine(p, w.Start!.Value, w.End!.Value, types.Walls.GetValueOrDefault(w.Wall.Type)?.Thickness)) ||
+                    posts.Any(c => c.At is { } at && OnSection(p, at, c.Column.Rotation, types.Columns.GetValueOrDefault(c.Column.Type))) ||
+                    bearingWalls.Any(w => w is (_, { } a, { } b) &&
+                        OnLine(p, a, b, types.Walls.GetValueOrDefault(w.Wall.Type)?.Thickness)) ||
                     Enumerable.Range(0, beams.Count).Any(j => j != i && beams[j] is ({ } a, { } b) &&
                         OnLine(p, a, b, types.Beams.GetValueOrDefault(storey.Beams[j].Type)?.Width));
                 if (!rests)
@@ -245,7 +244,8 @@ public record class Building : ILabelable
         IReadOnlyList<CartesianPoint>? Enclosing(IReadOnlyList<Placement> boundary, string name)
         {
             var corners = boundary.Select(p => At(p, name)).ToList();
-            List<CartesianPoint>? located = corners.All(p => p is not null) ? [.. corners.Select(p => p!.Value)] : null;
+            var known = corners.OfType<CartesianPoint>().ToList();
+            var located = known.Count == corners.Count ? known : null;
             if (corners.Count < 3 || located is not null && Abs(Area(located)) <= Pow(Tolerance.Meters, 2))
             {
                 report($"{name}: its boundary encloses nothing.");

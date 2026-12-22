@@ -147,27 +147,31 @@ public class SheetTemplateTest
         return SpreadsheetDocument.Open(output, isEditable: false);
     }
 
+    private static WorkbookPart BookPart(SpreadsheetDocument document) =>
+        document.WorkbookPart ?? throw new InvalidDataException("The document has no workbook.");
+
     private static Worksheet[] Worksheets(SpreadsheetDocument document) =>
     [
-        .. document.WorkbookPart!.Workbook.Sheets!.Elements<Sheet>()
-            .Select(sheet => ((WorksheetPart)document.WorkbookPart.GetPartById(sheet.Id!.Value!)).Worksheet),
+        .. BookPart(document).Workbook.Descendants<Sheet>()
+            .Select(sheet => ((WorksheetPart)BookPart(document).GetPartById(sheet.Id?.Value ?? "")).Worksheet),
     ];
 
     private static Row[] Rows(Worksheet sheet) =>
-        [.. sheet.GetFirstChild<SheetData>()!.Elements<Row>().Where(row => row.RowIndex!.Value > HeaderRows)];
+        [.. sheet.Elements<SheetData>().SelectMany(data => data.Elements<Row>()).Where(row => row.RowIndex?.Value > HeaderRows)];
 
     [Fact]
     public void Write_ShouldWriteTheFillsInOrder_EachWithItsPrintTitles()
     {
         // Act
         using var document = Written(Fills);
+        var part = BookPart(document);
 
         // Assert
-        Assert.Equal(new[] { "One", "Two" }, document.WorkbookPart!.Workbook.Sheets!.Elements<Sheet>().Select(sheet => sheet.Name!.Value!));
-        Assert.Equal(2, document.WorkbookPart.WorksheetParts.Count());
+        Assert.Equal(new[] { "One", "Two" }, part.Workbook.Descendants<Sheet>().Select(sheet => sheet.Name?.Value));
+        Assert.Equal(2, part.WorksheetParts.Count());
         Assert.Equal(
             new[] { $"'One'!$1:${HeaderRows}", $"'Two'!$1:${HeaderRows}" },
-            document.WorkbookPart.Workbook.DefinedNames!.Elements<DefinedName>().Select(name => name.Text));
+            part.Workbook.Descendants<DefinedName>().Select(name => name.Text));
     }
 
     [Fact]
@@ -181,7 +185,7 @@ public class SheetTemplateTest
         Assert.Equal("Title One", sheet.Descendants<Cell>().First().InnerText);
         var fixedRow = Rows(sheet)[0].Elements<Cell>().ToArray();
         Assert.Equal("fixed", fixedRow[0].InnerText);
-        Assert.Equal("1", fixedRow[1].CellValue!.Text);
+        Assert.Equal("1", fixedRow[1].CellValue?.Text);
         Assert.Null(fixedRow[1].DataType);
     }
 
@@ -193,10 +197,11 @@ public class SheetTemplateTest
         var rows = Rows(Worksheets(document)[0]);
 
         // Assert
-        Assert.Equal(SampleHeight, rows[0].Height!.Value);
-        Assert.True(rows[0].CustomHeight!.Value);
-        Assert.Equal(SampleHeight, rows[1].Height!.Value);
-        Assert.True(rows[2].Height!.Value > 3 * DataFontSize, $"{Long.Length} characters take only {rows[2].Height.Value} pt.");
+        Assert.Equal(SampleHeight, rows[0].Height?.Value);
+        Assert.True(rows[0].CustomHeight?.Value);
+        Assert.Equal(SampleHeight, rows[1].Height?.Value);
+        var fitted = rows[2].Height?.Value;
+        Assert.True(fitted > 3 * DataFontSize, $"{Long.Length} characters take only {fitted} pt.");
         Assert.Null(rows[2].CustomHeight);
     }
 
@@ -217,10 +222,10 @@ public class SheetTemplateTest
         var rows = Rows(Worksheets(document)[0]);
 
         // Assert
-        Assert.Equal((2 + ExtraLines) * DataLineHeight, rows[0].Height!.Value);
-        Assert.Equal(2 * DataLineHeight, rows[1].Height!.Value);
-        Assert.Equal(2 * DataLineHeight, rows[2].Height!.Value);
-        Assert.Equal(SampleHeight, rows[3].Height!.Value);
+        Assert.Equal((2 + ExtraLines) * DataLineHeight, rows[0].Height?.Value);
+        Assert.Equal(2 * DataLineHeight, rows[1].Height?.Value);
+        Assert.Equal(2 * DataLineHeight, rows[2].Height?.Value);
+        Assert.Equal(SampleHeight, rows[3].Height?.Value);
     }
 
     [Theory]
@@ -236,7 +241,7 @@ public class SheetTemplateTest
         using var document = Written([fill]);
 
         // Assert: five characters, then what ends with the comma and four more, then the last.
-        Assert.Equal(3 * DataLineHeight, Rows(Worksheets(document)[0])[0].Height!.Value);
+        Assert.Equal(3 * DataLineHeight, Rows(Worksheets(document)[0])[0].Height?.Value);
     }
 
     [Theory]
@@ -266,7 +271,7 @@ public class SheetTemplateTest
 
         // Assert
         Assert.InRange(onFirstPage * SampleHeight, room * (1 - PageSlack) - SampleHeight, room);
-        Assert.Equal(HeaderRows + (uint)onFirstPage, Assert.Single(Worksheets(document)[0].Descendants<Break>()).Id!.Value);
+        Assert.Equal(HeaderRows + (uint)onFirstPage, Assert.Single(Worksheets(document)[0].Descendants<Break>()).Id?.Value);
     }
 
     [Fact]
@@ -278,7 +283,7 @@ public class SheetTemplateTest
         // Assert
         var sheet = Worksheets(document)[0];
         Assert.Single(sheet.Elements<RowBreaks>());
-        Assert.Equal(HeaderRows + 1, Assert.Single(sheet.Descendants<Break>()).Id!.Value);
+        Assert.Equal(HeaderRows + 1, Assert.Single(sheet.Descendants<Break>()).Id?.Value);
     }
 
     [Fact]
@@ -290,10 +295,10 @@ public class SheetTemplateTest
         // Assert
         foreach (var sheet in Worksheets(document))
         {
-            var pageSetup = sheet.GetFirstChild<PageSetup>()!;
-            Assert.Equal(Math.Min(FirstScale, SecondScale), pageSetup.Scale!.Value);
+            var pageSetup = Assert.Single(sheet.Elements<PageSetup>());
+            Assert.Equal(Math.Min(FirstScale, SecondScale), pageSetup.Scale?.Value);
             Assert.Null(pageSetup.FitToHeight);
-            Assert.Null(sheet.SheetProperties!.PageSetupProperties!.FitToPage);
+            Assert.Null(sheet.SheetProperties?.PageSetupProperties?.FitToPage);
         }
     }
 

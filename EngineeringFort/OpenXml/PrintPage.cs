@@ -62,10 +62,9 @@ internal static class PrintPage
         var paperHeight = setup.Orientation?.Value == OrientationValues.Landscape ? paper.Short : paper.Long;
         var printed = (paperHeight - (top + bottom) * PointsPerInch) / (percent / Percent);
 
-        var heights = sheet.GetFirstChild<SheetData>()?.Elements<Row>()
-            .Where(row => row.RowIndex?.Value <= headerRows)
-            .ToDictionary(row => row.RowIndex!.Value, row => row.Height?.Value ?? defaultRowHeight) ?? [];
-        var headings = Enumerable.Range(1, (int)headerRows).Sum(row => heights.GetValueOrDefault((uint)row, defaultRowHeight));
+        Row[] rows = [.. sheet.Elements<SheetData>().SelectMany(data => data.Elements<Row>())];
+        var headings = Enumerable.Range(1, (int)headerRows)
+            .Sum(index => rows.FirstOrDefault(row => row.RowIndex?.Value == index)?.Height?.Value ?? defaultRowHeight);
 
         return (printed - headings) * (1 - Slack);
     }

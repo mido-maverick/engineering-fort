@@ -5,6 +5,14 @@ namespace EngineeringFort.Tests.OpenXml;
 
 public class ConverterTest
 {
+    private static MethodInfo SetMethod { get; } =
+        typeof(Converter).GetMethod("Set", BindingFlags.NonPublic | BindingFlags.Instance, [typeof(SdtElement), typeof(object), typeof(string)])
+        ?? throw new MissingMethodException(nameof(Converter), "Set");
+
+    private static MethodInfo StaticMethod(string name) =>
+        typeof(Converter).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static)
+        ?? throw new MissingMethodException(nameof(Converter), name);
+
     [Theory]
     [InlineData(123.0, "0.0", "123.0 kgf/cm²")]
     [InlineData(123.456789, null, "123.457 kgf/cm²")]
@@ -23,7 +31,7 @@ public class ConverterTest
         var stress = UnitsNet.Pressure.FromKilogramsForcePerSquareCentimeter(quantityValue);
 
         // Act
-        var formatMethod = typeof(Converter).GetMethod("Format", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var formatMethod = StaticMethod("Format");
         var actualResult = formatMethod.Invoke(obj: null, parameters: [stress, format]);
 
         // Assert
@@ -46,15 +54,15 @@ public class ConverterTest
         byte[] before = [1, 2, 3];
         using var stream = new MemoryStream([.. before, .. header]);
         stream.Position = before.Length;
-        var method = typeof(Converter).GetMethod("TryGetImageAspect", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var method = StaticMethod("TryGetImageAspect");
         object?[] arguments = [stream, null];
 
         // Act
-        var read = (bool)method.Invoke(obj: null, parameters: arguments)!;
+        var read = method.Invoke(obj: null, parameters: arguments) is true;
 
         // Assert
         Assert.True(read);
-        Assert.Equal(0.75, (double)arguments[1]!, precision: 6);
+        Assert.Equal(0.75, Assert.IsType<double>(arguments[1]), precision: 6);
         Assert.Equal(before.Length, stream.Position);
     }
 
@@ -66,7 +74,7 @@ public class ConverterTest
         SdtRow[] rows = [.. groups.Select((group, i) => Row(("A", $"a{group}"), ("B", $"b{i}")))];
         var table = new Table(rows);
         (string, Func<int, object?>)[] merges = [("A", group => group), ("B", _ => new object()), ("C", group => group)];
-        var method = typeof(Converter).GetMethod("MergeRows", BindingFlags.NonPublic | BindingFlags.Static)!.MakeGenericMethod(typeof(int));
+        var method = StaticMethod("MergeRows").MakeGenericMethod(typeof(int));
 
         // Act
         method.Invoke(obj: null, parameters: [rows, groups, merges]);
@@ -91,10 +99,9 @@ public class ConverterTest
         var template = Row(("A", ""));
         var table = new Table(template);
         object[] objects = [new { A = "x" }, new { A = "y" }];
-        var method = typeof(Converter).GetMethod("Set", BindingFlags.NonPublic | BindingFlags.Instance, [typeof(SdtElement), typeof(object), typeof(string)])!;
 
         // Act
-        method.Invoke(new Converter(), [template, objects, null]);
+        SetMethod.Invoke(new Converter(), [template, objects, null]);
 
         // Assert
         Assert.Equal(["x", "y"], table.Elements<SdtRow>().Select(row => row.InnerText));
@@ -111,10 +118,9 @@ public class ConverterTest
                 new SdtContentCell(new TableCell(new Paragraph(new Run(new Text(""))))))))));
         var body = new Body(template);
         object[] objects = [new { A = "x" }, new { A = "y" }];
-        var method = typeof(Converter).GetMethod("Set", BindingFlags.NonPublic | BindingFlags.Instance, [typeof(SdtElement), typeof(object), typeof(string)])!;
 
         // Act
-        method.Invoke(new Converter(), [template, objects, null]);
+        SetMethod.Invoke(new Converter(), [template, objects, null]);
 
         // Assert
         Assert.Equal(["x", "y"], body.Elements<SdtBlock>().Select(block => block.InnerText));
