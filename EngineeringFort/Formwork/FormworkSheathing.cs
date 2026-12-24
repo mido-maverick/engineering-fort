@@ -11,11 +11,15 @@ public record class FormworkSheathing : FormworkComponent
 
     public virtual IFormworkSheathingMaterial? Material { get; set; }
 
+    [Symbol("t")]
     public virtual Length Thickness { get; set; }
 
+    [Symbol("F_b")]
     public virtual Pressure? AllowableBendingStress => Material?.AllowableBendingStress(Thickness);
 
+    [Symbol("F_v")]
     public virtual Pressure? AllowableShearStress => Material?.AllowableShearStress();
 
+    [Symbol("E")]
     public virtual Pressure? ElasticModulus => Material?.ElasticModulus(Thickness);
 }

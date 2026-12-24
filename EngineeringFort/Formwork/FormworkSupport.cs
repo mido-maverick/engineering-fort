@@ -14,11 +14,15 @@ public record class FormworkSupport : FormworkComponent
 
     public virtual ICrossSection CrossSection { get; init; } = new RectangularCrossSection();
 
+    [Symbol("F_b")]
     public virtual Pressure? AllowableBendingStress => Material?.AllowableBendingStress();
 
+    [Symbol("F_v")]
     public virtual Pressure? AllowableShearStress => Material?.AllowableShearStress();
 
+    [Symbol("δ_a")]
     public virtual Length AllowableDeflection { get; set; }
 
+    [Symbol("E")]
     public virtual Pressure? ElasticModulus => Material?.ElasticModulus();
 }
