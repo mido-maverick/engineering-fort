@@ -546,9 +546,6 @@
   <data name="SideFormworkCalculation" xml:space="preserve">
     <value>Side Formwork Calculation</value>
   </data>
-  <data name="SideFormworkDesign" xml:space="preserve">
-    <value>Side Formwork Calculation</value>
-  </data>
   <data name="SimpleBeam" xml:space="preserve">
     <value>Simply Supported Beam</value>
   </data>

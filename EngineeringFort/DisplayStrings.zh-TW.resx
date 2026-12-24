@@ -546,9 +546,6 @@
   <data name="SideFormworkCalculation" xml:space="preserve">
     <value>側向模板計算</value>
   </data>
-  <data name="SideFormworkDesign" xml:space="preserve">
-    <value>側向模板計算</value>
-  </data>
   <data name="SimpleBeam" xml:space="preserve">
     <value>簡支梁</value>
   </data>
