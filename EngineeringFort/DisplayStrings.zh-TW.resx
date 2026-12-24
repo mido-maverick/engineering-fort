@@ -534,6 +534,9 @@
   <data name="SelfWeight" xml:space="preserve">
     <value>自重</value>
   </data>
+  <data name="ShearArea" xml:space="preserve">
+    <value>受剪面積</value>
+  </data>
   <data name="ShearStressCheck" xml:space="preserve">
     <value>剪應力檢核</value>
   </data>
@@ -677,6 +680,9 @@
   </data>
   <data name="WallTypes" xml:space="preserve">
     <value>牆類型</value>
+  </data>
+  <data name="WebThickness" xml:space="preserve">
+    <value>腹板厚度</value>
   </data>
   <data name="West" xml:space="preserve">
     <value>西</value>

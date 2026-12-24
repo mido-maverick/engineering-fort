@@ -534,6 +534,9 @@
   <data name="SelfWeight" xml:space="preserve">
     <value>Self-Weight</value>
   </data>
+  <data name="ShearArea" xml:space="preserve">
+    <value>Shear Area</value>
+  </data>
   <data name="ShearStressCheck" xml:space="preserve">
     <value>Shear Stress Check</value>
   </data>
@@ -677,6 +680,9 @@
   </data>
   <data name="WallTypes" xml:space="preserve">
     <value>Wall Types</value>
+  </data>
+  <data name="WebThickness" xml:space="preserve">
+    <value>Web Thickness</value>
   </data>
   <data name="West" xml:space="preserve">
     <value>West</value>
