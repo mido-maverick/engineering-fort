@@ -693,4 +693,7 @@
   <data name="WorkingLoad" xml:space="preserve">
     <value>工作載重</value>
   </data>
+  <data name="YieldStress" xml:space="preserve">
+    <value>降伏應力</value>
+  </data>
 </root>

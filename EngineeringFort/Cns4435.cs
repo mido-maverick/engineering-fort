@@ -5,8 +5,8 @@ namespace EngineeringFort;
 public static class Cns4435
 {
     /// <summary>Fy = 235 N/mm² ≈ 2.396 tf/cm², minimum yield point</summary>
-    public static readonly Steel Stk400 = new() { Fy = Pressure.FromNewtonsPerSquareMillimeter(235) };
+    public static readonly Steel Stk400 = new() { YieldStress = Pressure.FromNewtonsPerSquareMillimeter(235) };
 
     /// <summary>Fy = 355 N/mm² ≈ 3.620 tf/cm², minimum yield point</summary>
-    public static readonly Steel Stk500 = new() { Fy = Pressure.FromNewtonsPerSquareMillimeter(355) };
+    public static readonly Steel Stk500 = new() { YieldStress = Pressure.FromNewtonsPerSquareMillimeter(355) };
 }

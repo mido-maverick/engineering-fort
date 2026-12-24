@@ -693,4 +693,7 @@
   <data name="WorkingLoad" xml:space="preserve">
     <value>Working Load</value>
   </data>
+  <data name="YieldStress" xml:space="preserve">
+    <value>Yield Stress</value>
+  </data>
 </root>

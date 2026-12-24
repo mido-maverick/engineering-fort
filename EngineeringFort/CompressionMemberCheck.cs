@@ -38,11 +38,11 @@ public record class CompressionMemberCheck : Check
         : double.PositiveInfinity;
 
     [Symbol("C_c")]
-    public virtual double CriticalSlendernessRatio => 受壓構材.臨界細長比(Steel.E, Steel.Fy);
+    public virtual double CriticalSlendernessRatio => 受壓構材.臨界細長比(Steel.ElasticModulus, Steel.YieldStress);
 
     [Symbol("F_a")]
     public virtual Pressure AllowableCompressiveStress =>
-        受壓構材.容許壓應力(SlendernessRatio, Steel.E, Steel.Fy);
+        受壓構材.容許壓應力(SlendernessRatio, Steel.ElasticModulus, Steel.YieldStress);
 
     [Symbol("P_a")]
     public virtual Force AllowableAxialForce => AllowableCompressiveStress * CrossSectionalArea;

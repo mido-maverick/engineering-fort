@@ -210,7 +210,7 @@ public class FormworkLayerCheckTest
 
         // Assert
         Assert.Same(beam.CrossSection, beamCheck.CrossSection);
-        Assert.Equal(steel.E, beamCheck.ElasticModulus);
+        Assert.Equal(steel.ElasticModulus, beamCheck.ElasticModulus);
     }
 
     [Fact]
