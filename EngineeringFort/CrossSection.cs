@@ -162,6 +162,6 @@ public record class CircularHollowSection : ICrossSection
         Length.FromMeters(Sqrt(MomentOfInertia.MetersToTheFourth / CrossSectionalArea.SquareMeters));
 
     /// <summary>Half the tube, since the shear stress in a thin one peaks at twice its average.</summary>
-    [Symbol("A_w")]
+    [Symbol("A_v")]
     public Area ShearArea => CrossSectionalArea / 2;
 }
