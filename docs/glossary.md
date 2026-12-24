@@ -31,7 +31,6 @@
 |斷面積|Cross-Sectional Area|$A$|
 |靜載重|Dead Load|$L_D$|
 |撓度|Deflection|$\delta$|
-|深度|Depth||
 |方位|Direction||
 |門|Door||
 |東|East||
