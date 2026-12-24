@@ -17,6 +17,8 @@
     <PackageProjectUrl>https://github.com/mido-maverick/engineering-fort</PackageProjectUrl>
     <PackageTags>civil;engineering;consultant;structural;analysis;taiwan</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- For an editor to see the generated class, too: it compiles without preparing resources. -->
+    <CoreCompileDependsOn>PrepareResources;$(CoreCompileDependsOn)</CoreCompileDependsOn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -38,21 +40,15 @@
     <Using Include="UnitsNet" />
   </ItemGroup>
 
+  <!-- DisplayStrings, the class, is made of its .resx at each build rather than kept beside it. -->
   <ItemGroup>
-    <Compile Update="DisplayStrings.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>DisplayStrings.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Update="DisplayStrings.zh-TW.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-    </EmbeddedResource>
     <EmbeddedResource Update="DisplayStrings.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>DisplayStrings.Designer.cs</LastGenOutput>
+      <Generator>MSBuild:Compile</Generator>
+      <PublicClass>true</PublicClass>
+      <StronglyTypedClassName>%(Filename)</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)%(Filename).Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>$(RootNamespace)</StronglyTypedNamespace>
     </EmbeddedResource>
   </ItemGroup>
 
