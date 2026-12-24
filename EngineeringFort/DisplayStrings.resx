@@ -315,6 +315,9 @@
   <data name="FixedSupport" xml:space="preserve">
     <value>Fixed Support</value>
   </data>
+  <data name="FlexuralRigidity" xml:space="preserve">
+    <value>Flexural Rigidity</value>
+  </data>
   <data name="Flexure" xml:space="preserve">
     <value>Flexure</value>
   </data>
@@ -507,6 +510,9 @@
   <data name="Review" xml:space="preserve">
     <value>Review</value>
   </data>
+  <data name="Rigidity" xml:space="preserve">
+    <value>Rigidity</value>
+  </data>
   <data name="Rotation" xml:space="preserve">
     <value>Rotation</value>
   </data>
@@ -677,6 +683,9 @@
   </data>
   <data name="WallTypes" xml:space="preserve">
     <value>Wall Types</value>
+  </data>
+  <data name="Web" xml:space="preserve">
+    <value>Web</value>
   </data>
   <data name="WebThickness" xml:space="preserve">
     <value>Web Thickness</value>

@@ -315,6 +315,9 @@
   <data name="FixedSupport" xml:space="preserve">
     <value>固定</value>
   </data>
+  <data name="FlexuralRigidity" xml:space="preserve">
+    <value>撓曲剛度</value>
+  </data>
   <data name="Flexure" xml:space="preserve">
     <value>撓曲</value>
   </data>
@@ -507,6 +510,9 @@
   <data name="Review" xml:space="preserve">
     <value>檢討</value>
   </data>
+  <data name="Rigidity" xml:space="preserve">
+    <value>剛度</value>
+  </data>
   <data name="Rotation" xml:space="preserve">
     <value>旋轉</value>
   </data>
@@ -677,6 +683,9 @@
   </data>
   <data name="WallTypes" xml:space="preserve">
     <value>牆類型</value>
+  </data>
+  <data name="Web" xml:space="preserve">
+    <value>腹板</value>
   </data>
   <data name="WebThickness" xml:space="preserve">
     <value>腹板厚度</value>

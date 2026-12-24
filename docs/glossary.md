@@ -43,6 +43,7 @@
 |係數|Factor||
 |破壞載重|Failure Load||
 |支撐架|Falsework||
+|撓曲剛度|Flexural Rigidity|$EI$|
 |撓曲|Flexure||
 |樓層|Floor||
 |力|Force|$F$|
@@ -75,6 +76,7 @@
 |平面圖|Plan||
 |迴轉半徑|Radius of Gyration|$r$|
 |矩形斷面|Rectangular Cross Section||
+|剛度|Rigidity||
 |安全係數|Safety Factor|$\mathit{SF}$|
 |施工架|Scaffold||
 |施工架工程|Scaffolding||
@@ -112,6 +114,7 @@
 |均佈載重|Uniformly Distributed Load|$w$|
 |垂直|Vertical||
 |牆|Wall||
+|腹板|Web||
 |西|West||
 |窗|Window||
 |工作載重|Working Load||
