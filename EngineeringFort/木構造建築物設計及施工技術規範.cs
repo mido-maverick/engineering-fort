@@ -166,14 +166,80 @@ public static class 木構造建築物設計及施工技術規範
         {
             public 合板等級 等級 { get; set; }
 
+            static Pressure 依等級(合板等級 等級, (double A, double B, double C) 應力) =>
+                Pressure.FromKilogramsForcePerSquareCentimeter(等級 switch
+                {
+                    合板等級.A => 應力.A,
+                    合板等級.B => 應力.B,
+                    合板等級.C => 應力.C,
+                    _ => 0
+                });
+
             /// <summary>
-            /// 面板纖維垂直方向之長期容許拉應力 Lft⟂
+            /// 面板纖維平行方向之長期容許彎應力 Lfb∥（表 4.6-1）
             /// </summary>
-            public static Pressure 垂直方向之長期容許拉應力(Length 厚度, 合板等級 等級) => Pressure.FromKilogramsForcePerSquareCentimeter((厚度.Millimeters, 等級) switch
-            {
-                (15, _) => 55,
-                _ => 0
-            });
+            public static Pressure 平行方向之長期容許彎應力(Length 厚度, 合板等級 等級) =>
+                依等級(等級, 厚度.Millimeters switch
+                {
+                    5 => (105, 95, 85),
+                    6 => (95, 90, 80),
+                    7.5 => (85, 80, 70),
+                    9 => (80, 70, 65),
+                    12 => (65, 60, 55),
+                    15 => (60, 55, 50),
+                    18 => (60, 55, 50),
+                    21 => (65, 60, 55),
+                    24 => (65, 60, 55),
+                    _ => (0, 0, 0)
+                });
+
+            /// <summary>
+            /// 面板纖維平行方向之短期容許彎應力 Sfb∥
+            /// </summary>
+            public static Pressure 平行方向之短期容許彎應力(Length 厚度, 合板等級 等級) =>
+                2 * 平行方向之長期容許彎應力(厚度, 等級);
+
+            /// <summary>
+            /// 面板纖維平行方向之長期容許拉應力 Lft∥（表 4.6-1）
+            /// </summary>
+            public static Pressure 平行方向之長期容許拉應力(Length 厚度, 合板等級 等級) =>
+                依等級(等級, 厚度.Millimeters switch
+                {
+                    5 => (65, 60, 55),
+                    6 => (55, 50, 45),
+                    7.5 => (60, 55, 50),
+                    9 => (50, 45, 40),
+                    12 => (50, 45, 40),
+                    15 => (40, 35, 30),
+                    18 => (50, 45, 40),
+                    21 => (50, 45, 40),
+                    24 => (50, 45, 40),
+                    _ => (0, 0, 0)
+                });
+
+            /// <summary>
+            /// 面板纖維平行方向之短期容許拉應力 Sft∥
+            /// </summary>
+            public static Pressure 平行方向之短期容許拉應力(Length 厚度, 合板等級 等級) =>
+                2 * 平行方向之長期容許拉應力(厚度, 等級);
+
+            /// <summary>
+            /// 面板纖維垂直方向之長期容許拉應力 Lft⟂（表 4.6-2）
+            /// </summary>
+            public static Pressure 垂直方向之長期容許拉應力(Length 厚度, 合板等級 等級) =>
+                Pressure.FromKilogramsForcePerSquareCentimeter(厚度.Millimeters switch
+                {
+                    5 => 35,
+                    6 => 45,
+                    7.5 => 35,
+                    9 => 45,
+                    12 => 45,
+                    15 => 55,
+                    18 => 45,
+                    21 => 45,
+                    24 => 45,
+                    _ => 0
+                });
 
             /// <summary>
             /// 面板纖維垂直方向之短期容許拉應力 Sft⟂
@@ -191,15 +257,31 @@ public static class 木構造建築物設計及施工技術規範
 
             public static Pressure 短期容許應力(受力類型 受力類型, 合板等級 合板等級) => 2 * 長期容許應力(受力類型, 合板等級);
 
-            Pressure Formwork.IFormworkSheathingMaterial.AllowableBendingStress(Length thickness) => 垂直方向之短期容許拉應力(thickness, 等級);
+            /// <remarks>
+            /// 面板纖維順著跨度，與 <see cref="ElasticModulus"/> 所取方向一致。
+            /// </remarks>
+            Pressure Formwork.IFormworkSheathingMaterial.AllowableBendingStress(Length thickness) =>
+                平行方向之短期容許彎應力(thickness, 等級);
 
             Pressure Formwork.IFormworkSheathingMaterial.AllowableShearStress() => 長期容許應力(受力類型.剪, 等級);
 
-            public Pressure ElasticModulus(Length thickness) => Pressure.FromKilogramsForcePerSquareCentimeter(thickness.Millimeters switch
-            {
-                15 => 50_000,
-                _ => 0
-            });
+            /// <summary>
+            /// 面板纖維平行方向（0°）之受彎彈性模數（表 4.6-6）
+            /// </summary>
+            public Pressure ElasticModulus(Length thickness) =>
+                Pressure.FromKilogramsForcePerSquareCentimeter(thickness.Millimeters switch
+                {
+                    5 => 85_000,
+                    6 => 80_000,
+                    7.5 => 70_000,
+                    9 => 65_000,
+                    12 => 55_000,
+                    15 => 50_000,
+                    18 => 50_000,
+                    21 => 55_000,
+                    24 => 55_000,
+                    _ => 0
+                });
         }
     }
 }
