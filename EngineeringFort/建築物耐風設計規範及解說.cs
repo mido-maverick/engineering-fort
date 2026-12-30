@@ -1,7 +1,5 @@
 namespace EngineeringFort;
 
-/// <summary>
-/// </summary>
 /// <remarks>
 ///     <list type="bullet">
 ///         <item>
