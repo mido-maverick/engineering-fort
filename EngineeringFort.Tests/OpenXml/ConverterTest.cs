@@ -1,3 +1,5 @@
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using EngineeringFort.OpenXml;
 
@@ -124,6 +126,52 @@ public class ConverterTest
 
         // Assert
         Assert.Equal(["x", "y"], body.Elements<SdtBlock>().Select(block => block.InnerText));
+    }
+
+    [Fact]
+    public void Converter_GenerateDocument_ShouldKeepThePageSettingsAndNothingElseOutsideTheSections()
+    {
+        // Arrange: A4 with margins of its own, and text around the section
+        const uint width = 11906, height = 16838; // 210 × 297 mm in twips
+        const int top = 1134, bottom = 1134;
+        const uint left = 1418, right = 992;
+        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.docx");
+        try
+        {
+            using (var template = WordprocessingDocument.Create(path, WordprocessingDocumentType.Document))
+            {
+                template.AddMainDocumentPart().Document = new Document(new Body(
+                    new Paragraph(new Run(new Text("before"))),
+                    new SdtBlock(
+                        new SdtProperties(new Tag { Val = "Section" }),
+                        new SdtContentBlock(new Paragraph(new Run(new Text(""))))),
+                    new Paragraph(new Run(new Text("after"))),
+                    new SectionProperties(
+                        new PageSize { Width = width, Height = height },
+                        new PageMargin { Top = top, Right = right, Bottom = bottom, Left = left })));
+            }
+            using var stream = new MemoryStream();
+
+            // Act
+            new Converter().GenerateDocument(path, stream, [("Section", ["x"])]);
+
+            // Assert
+            stream.Position = 0;
+            using var document = WordprocessingDocument.Open(stream, isEditable: false);
+            var body = document.MainDocumentPart?.Document?.Body;
+            Assert.NotNull(body);
+            Assert.Equal("x", body.InnerText);
+            var page = Assert.IsType<SectionProperties>(body.LastChild);
+            var size = page.GetFirstChild<PageSize>();
+            Assert.Equal((width, height), (size?.Width?.Value, size?.Height?.Value));
+            var margin = page.GetFirstChild<PageMargin>();
+            Assert.Equal((top, bottom), (margin?.Top?.Value, margin?.Bottom?.Value));
+            Assert.Equal((left, right), (margin?.Left?.Value, margin?.Right?.Value));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     private static SdtRow Row(params (string Tag, string Text)[] cells) => new(

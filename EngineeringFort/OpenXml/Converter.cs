@@ -237,7 +237,7 @@ public class Converter
         }
         Body.Elements<OpenXmlElement>()
             .Where(e =>
-                e is not SdtBlock ||
+                e is not (SdtBlock or SectionProperties) ||
                 e is SdtBlock sdt &&
                 !sections.Select(s => s.tag).Contains(sdt.SdtProperties?.GetFirstChild<Tag>()?.Val?.Value))
             .ToList()
