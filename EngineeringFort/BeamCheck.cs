@@ -51,7 +51,7 @@ public record class BeamCheck : Check
     /// <summary>
     /// Mmax / S
     /// </summary>
-    [Symbol("f_b")]
+    [Symbol("f_b"), Formula("M/S")]
     public virtual Pressure MaximumBendingStress
     {
         get
@@ -90,6 +90,7 @@ public record class BeamCheck : Check
     /// What the average shear stress is multiplied by: the section's own
     /// <see cref="ICrossSection.ShearShapeFactor"/> unless set. One checks the average.
     /// </summary>
+    [Symbol("α_s")]
     public virtual double ShearShapeFactor
     {
         get => _shearShapeFactor ?? CrossSection?.ShearShapeFactor ?? 1;
@@ -100,7 +101,7 @@ public record class BeamCheck : Check
     /// <summary>
     /// Vmax / A, times <see cref="ShearShapeFactor"/>
     /// </summary>
-    [Symbol("f_v")]
+    [Symbol("f_v"), Formula("α_s V/A_v")]
     public virtual Pressure MaximumShearStress
     {
         get

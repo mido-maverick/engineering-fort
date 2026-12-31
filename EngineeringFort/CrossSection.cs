@@ -36,14 +36,15 @@ public record class RectangularCrossSection : ICrossSection
     public Length Width { get; set; }
     [Symbol("h")]
     public Length Height { get; set; }
-    [Symbol("A")]
+    [Symbol("A"), Formula("bh")]
     public Area CrossSectionalArea => CalculateCrossSectionalArea(Width, Height);
-    [Symbol("S")]
+    [Symbol("S"), Formula("bh^2/6")]
     public Volume SectionModulus => CalculateSectionModulus(Width, Height);
-    [Symbol("I")]
+    [Symbol("I"), Formula("bh^3/12")]
     public AreaMomentOfInertia MomentOfInertia => CalculateMomentOfInertia(Width, Height);
 
     /// <summary>The shear stress is parabolic over the depth, τmax = VQ / Ib = 1.5 V / A.</summary>
+    [Symbol("α_s")]
     public double ShearShapeFactor => 1.5;
 }
 
@@ -63,7 +64,7 @@ public record class HSection : ICrossSection
     public required Length WebThickness { get; init; }
 
     /// <summary>The area steel's allowable shear stress is set against.</summary>
-    [Symbol("A_w")]
+    [Symbol("A_w"), Formula("ht_w")]
     public Area ShearArea => Height * WebThickness;
 }
 
@@ -87,7 +88,7 @@ public record class CSection : ICrossSection
     public required Length WebThickness { get; init; }
 
     /// <inheritdoc cref="HSection.ShearArea"/>
-    [Symbol("A_w")]
+    [Symbol("A_w"), Formula("ht_w")]
     public Area ShearArea => Height * WebThickness;
 }
 
@@ -114,7 +115,7 @@ public record class BoxSection : ICrossSection
     /// Both webs over their clear height between the flanges, 2·(H − 2t)·t. Clear rather than
     /// overall height, since the corners are shared with the flanges; the smaller area is the safe side.
     /// </summary>
-    [Symbol("A_w")]
+    [Symbol("A_w"), Formula("2(h-2t)t")]
     public Area ShearArea => 2 * (Height - 2 * Thickness) * Thickness;
 
     /// <summary>
@@ -154,24 +155,24 @@ public record class CircularHollowSection : ICrossSection
     Length InsideDiameter => Diameter - 2 * Thickness;
 
     /// <summary>π(D² − d²) / 4</summary>
-    [Symbol("A")]
+    [Symbol("A"), Formula("π(D-t)t")]
     public Area CrossSectionalArea => PI / 4 * (Diameter * Diameter - InsideDiameter * InsideDiameter);
 
     /// <summary>2I / D</summary>
-    [Symbol("S")]
+    [Symbol("S"), Formula("2I/D")]
     public Volume SectionModulus => Volume.FromCubicMeters(2 * MomentOfInertia.MetersToTheFourth / Diameter.Meters);
 
     /// <summary>π(D⁴ − d⁴) / 64</summary>
-    [Symbol("I")]
+    [Symbol("I"), Formula("π(D^4-(D-2t)^4)/64")]
     public AreaMomentOfInertia MomentOfInertia => AreaMomentOfInertia.FromMetersToTheFourth(
         PI / 64 * (Pow(Diameter.Meters, 4) - Pow(InsideDiameter.Meters, 4)));
 
     /// <summary>√(I / A), the same about every axis.</summary>
-    [Symbol("r")]
+    [Symbol("r"), Formula("√(I/A)")]
     public Length RadiusOfGyration =>
         Length.FromMeters(Sqrt(MomentOfInertia.MetersToTheFourth / CrossSectionalArea.SquareMeters));
 
     /// <summary>Half the tube, since the shear stress in a thin one peaks at twice its average.</summary>
-    [Symbol("A_v")]
+    [Symbol("A_v"), Formula("A/2")]
     public Area ShearArea => CrossSectionalArea / 2;
 }

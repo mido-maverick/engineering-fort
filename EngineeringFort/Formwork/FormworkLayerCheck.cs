@@ -48,21 +48,21 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
             : value;
     } = BeamForm.Simple;
 
-    [Symbol("A")]
+    [Symbol("A"), Formula("bt")]
     public virtual Area UnitStripCrossSectionalArea =>
         RectangularCrossSection.CalculateCrossSectionalArea(UnitStripWidth, FormworkComponent.Thickness);
 
-    [Symbol("S")]
+    [Symbol("S"), Formula("bt^2/6")]
     public virtual Volume UnitStripSectionModulus =>
         RectangularCrossSection.CalculateSectionModulus(UnitStripWidth, FormworkComponent.Thickness);
 
-    [Symbol("I")]
+    [Symbol("I"), Formula("bt^3/12")]
     public virtual AreaMomentOfInertia UnitStripMomentOfInertia =>
         RectangularCrossSection.CalculateMomentOfInertia(UnitStripWidth, FormworkComponent.Thickness);
 
     public override Pressure Pressure { get => base.Pressure; set => base.Pressure = value; }
 
-    [Symbol("w")]
+    [Symbol("w"), Formula("pb")]
     public virtual ForcePerLength UniformlyDistributedLoad => Pressure * UnitStripWidth;
 
     /// <summary>
@@ -75,6 +75,7 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
     public virtual bool ChecksShear { get; set; } = true;
 
     /// <inheritdoc cref="BeamCheck.ShearShapeFactor"/>
+    [Symbol("α_s")]
     public virtual double ShearShapeFactor { get; set; } = new RectangularCrossSection().ShearShapeFactor;
 
     [Symbol("δ_a")]
@@ -158,6 +159,7 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
     public virtual bool ChecksShear { get; set; } = true;
 
     /// <inheritdoc cref="BeamCheck.ShearShapeFactor"/>
+    [Symbol("α_s")]
     public virtual double ShearShapeFactor
     {
         get => _shearShapeFactor ?? FormworkComponent.CrossSection.ShearShapeFactor;

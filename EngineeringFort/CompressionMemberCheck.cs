@@ -37,14 +37,14 @@ public record class CompressionMemberCheck : Check
         ? 受壓構材.細長比(EffectiveLengthFactor, UnbracedLength, RadiusOfGyration)
         : double.PositiveInfinity;
 
-    [Symbol("C_c")]
+    [Symbol("C_c"), Formula("√(2π^2 E/F_y)")]
     public virtual double CriticalSlendernessRatio => 受壓構材.臨界細長比(Steel.ElasticModulus, Steel.YieldStress);
 
     [Symbol("F_a")]
     public virtual Pressure AllowableCompressiveStress =>
         受壓構材.容許壓應力(SlendernessRatio, Steel.ElasticModulus, Steel.YieldStress);
 
-    [Symbol("P_a")]
+    [Symbol("P_a"), Formula("F_a A")]
     public virtual Force AllowableAxialForce => AllowableCompressiveStress * CrossSectionalArea;
 
     [Symbol("P")]
