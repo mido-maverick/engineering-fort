@@ -1,3 +1,4 @@
+using System.Globalization;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -509,7 +510,7 @@ public class Converter
             case bool b:
                 throw new NotImplementedException();
             case int or double or IQuantity:
-                Set(sdtElement, Format(obj, format));
+                if (!TryChoose(sdtElement, obj)) Set(sdtElement, Format(obj, format));
                 break;
             case DateOnly d:
                 Set(sdtElement, d, format);
@@ -564,6 +565,26 @@ public class Converter
             default:
                 throw new NotSupportedException();
         }
+    }
+
+    /// <summary>
+    ///     Of the controls directly inside the control of a value, keeps the one tagged with
+    ///     <paramref name="value"/>, unformatted, or the first where none is, as an item of an array takes its
+    ///     template.
+    /// </summary>
+    /// <returns>Whether there are any, else the control is to show the value itself.</returns>
+    private static bool TryChoose(SdtElement sdtElement, object value)
+    {
+        var choices = sdtElement.ChildElements
+            .Where(e => e is SdtContentRun or SdtContentBlock)
+            .SelectMany(e => e.Elements<SdtElement>())
+            .ToArray();
+        if (choices.Length == 0) return false;
+
+        var tag = Convert.ToString(value, CultureInfo.InvariantCulture);
+        var chosen = choices.FirstOrDefault(c => TagOf(c) == tag) ?? choices[0];
+        foreach (var choice in choices.Where(c => c != chosen)) choice.Remove();
+        return true;
     }
 
     private static string Format(object obj, string? format = null) => obj switch

@@ -174,6 +174,30 @@ public class ConverterTest
         }
     }
 
+    [Theory]
+    [InlineData(1.5, "1.5×V/A")]
+    [InlineData(1.0, "V/Av")]
+    public void Converter_Set_ShouldKeepTheControlInsideTaggedWithTheValueElseTheFirst(double factor, string expected)
+    {
+        // Arrange — the first shows the value itself, in a control of the same tag
+        const string tag = nameof(BeamCheck.ShearShapeFactor);
+        var formula = Control(
+            tag,
+            Control("other", Control(tag, Text("?")), Text("×V/A")),
+            Control("1", Text("V/Av")));
+        var beam = new SdtRun(new SdtProperties(), new SdtContentRun(formula));
+
+        // Act
+        SetMethod.Invoke(new Converter(), [beam, new BeamCheck { ShearShapeFactor = factor }, null]);
+
+        // Assert
+        Assert.Equal(expected, beam.InnerText);
+
+        static Run Text(string text) => new(new Text(text));
+        static SdtRun Control(string tag, params OpenXmlElement[] content) =>
+            new(new SdtProperties(new Tag { Val = tag }), new SdtContentRun(content));
+    }
+
     private static SdtRow Row(params (string Tag, string Text)[] cells) => new(
         new SdtContentRow(new TableRow(cells.Select(cell => new SdtCell(
             new SdtProperties(new Tag { Val = cell.Tag }),
