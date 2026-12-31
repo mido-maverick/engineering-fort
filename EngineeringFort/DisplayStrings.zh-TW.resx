@@ -270,6 +270,9 @@
   <data name="Depth" xml:space="preserve">
     <value>深度</value>
   </data>
+  <data name="Description" xml:space="preserve">
+    <value>說明</value>
+  </data>
   <data name="Design" xml:space="preserve">
     <value>設計</value>
   </data>
@@ -360,6 +363,9 @@
   <data name="FormworkVerticalLoads" xml:space="preserve">
     <value>模板垂直載重</value>
   </data>
+  <data name="Frame" xml:space="preserve">
+    <value>構架</value>
+  </data>
   <data name="Grid" xml:space="preserve">
     <value>網格</value>
   </data>
@@ -420,6 +426,9 @@
   <data name="Load" xml:space="preserve">
     <value>載重</value>
   </data>
+  <data name="Location" xml:space="preserve">
+    <value>位置</value>
+  </data>
   <data name="Material" xml:space="preserve">
     <value>材料</value>
   </data>
@@ -454,6 +463,9 @@
     <value>測量</value>
   </data>
   <data name="Member" xml:space="preserve">
+    <value>構材</value>
+  </data>
+  <data name="Members" xml:space="preserve">
     <value>構材</value>
   </data>
   <data name="MomentOfInertia" xml:space="preserve">

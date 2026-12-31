@@ -51,6 +51,7 @@
 |襯板|Formwork Sheathing||
 |貫材|Formwork Stringer||
 |螺桿|Formwork Tie Rod||
+|構架|Frame||
 |主梁|Girder||
 |H形斷面|H-Section||
 |重型支撐架|Heavy-Duty Shoring||

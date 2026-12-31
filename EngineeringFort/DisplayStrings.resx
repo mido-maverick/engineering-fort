@@ -270,6 +270,9 @@
   <data name="Depth" xml:space="preserve">
     <value>Depth</value>
   </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
   </data>
@@ -360,6 +363,9 @@
   <data name="FormworkVerticalLoads" xml:space="preserve">
     <value>Formwork Vertical Loads</value>
   </data>
+  <data name="Frame" xml:space="preserve">
+    <value>Frame</value>
+  </data>
   <data name="Grid" xml:space="preserve">
     <value>Grid</value>
   </data>
@@ -420,6 +426,9 @@
   <data name="Load" xml:space="preserve">
     <value>Load</value>
   </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
   <data name="Material" xml:space="preserve">
     <value>Material</value>
   </data>
@@ -455,6 +464,9 @@
   </data>
   <data name="Member" xml:space="preserve">
     <value>Member</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Members</value>
   </data>
   <data name="MomentOfInertia" xml:space="preserve">
     <value>Moment Of Inertia</value>
