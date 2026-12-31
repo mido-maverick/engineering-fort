@@ -225,7 +225,8 @@ public class Converter
 
     public void GenerateDocument(string templatePath, Stream stream, IEnumerable<(string tag, IEnumerable<object> dataModels)> sections)
     {
-        if (OpenTemplate(templatePath) is not WordprocessingDocument template) throw new InvalidOperationException();
+        using var template = OpenTemplate(templatePath) as WordprocessingDocument
+            ?? throw new InvalidOperationException();
         WordprocessingDocument = template.Clone(stream, isEditable: true);
         if (Body is null) throw new InvalidOperationException();
         if (SdtBlocks is null) throw new InvalidOperationException();
