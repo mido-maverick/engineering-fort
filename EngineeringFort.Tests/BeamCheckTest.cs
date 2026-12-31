@@ -43,9 +43,9 @@ public class BeamCheckTest
     }
 
     [Fact]
-    public void BeamCheck_MaximumShearStress_ShouldStillAverageOverTheWholeOfASolidSection()
+    public void BeamCheck_ShearShapeFactorOfOne_ShouldAverageOverTheWholeOfASolidSection()
     {
-        // Arrange — a 4.5 × 9 timber, where the shear-stress factor carries the 1.5 for a rectangle
+        // Arrange — a 4.5 × 9 timber, its shape factor set aside
         var beamCheck = new BeamCheck()
         {
             UniformlyDistributedLoad = ForcePerLength.FromKilogramsForcePerCentimeter(10),
@@ -56,6 +56,7 @@ public class BeamCheckTest
                 Width = Length.FromCentimeters(4.5),
                 Height = Length.FromCentimeters(9),
             },
+            ShearShapeFactor = 1,
         };
 
         // Act
@@ -63,6 +64,39 @@ public class BeamCheckTest
 
         // Assert
         Assert.Equal(1500 / (4.5 * 9), result.KilogramsForcePerSquareCentimeter, 6);
+    }
+
+    [Fact]
+    public void BeamCheck_ShearShapeFactorOfARectangle_ShouldTakeThePeak()
+    {
+        // Arrange
+        var beamCheck = Timber(ForcePerLength.FromKilogramsForcePerCentimeter(10));
+
+        // Act
+        var result = beamCheck.MaximumShearStress;
+
+        // Assert
+        Assert.Equal(1.5 * 1500 / (4.5 * 9), result.KilogramsForcePerSquareCentimeter, 6);
+    }
+
+    [Theory]
+    [InlineData("H150×75×5×7")]
+    [InlineData("C100×50×5×7.5")]
+    [InlineData("□100×100×3.2")]
+    public void BeamCheck_ShearShapeFactorOfASteelShape_ShouldLeaveTheAverage(string name)
+    {
+        // Arrange
+        var beamCheck = Timber(ForcePerLength.FromKilogramsForcePerCentimeter(10)) with
+        {
+            CrossSection = SteelConstructionManual.SteelSpecs.Presets[name].CrossSection,
+        };
+        var average = beamCheck with { ShearShapeFactor = 1 };
+
+        // Act
+        var result = beamCheck.MaximumShearStress;
+
+        // Assert
+        Assert.Equal(average.MaximumShearStress, result);
     }
 
     [Fact]

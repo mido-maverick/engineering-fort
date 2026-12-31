@@ -543,11 +543,11 @@
   <data name="ShearArea" xml:space="preserve">
     <value>受剪面積</value>
   </data>
+  <data name="ShearShapeFactor" xml:space="preserve">
+    <value>剪力形狀因數</value>
+  </data>
   <data name="ShearStressCheck" xml:space="preserve">
     <value>剪應力檢核</value>
-  </data>
-  <data name="ShearStressSafetyFactor" xml:space="preserve">
-    <value>剪應力安全係數</value>
   </data>
   <data name="SideFormworkCalculation" xml:space="preserve">
     <value>側向模板計算</value>

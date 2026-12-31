@@ -74,7 +74,8 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
     /// <inheritdoc cref="BeamCheck.ChecksShear"/>
     public virtual bool ChecksShear { get; set; } = true;
 
-    public virtual double ShearStressSafetyFactor { get; set; } = 1;
+    /// <inheritdoc cref="BeamCheck.ShearShapeFactor"/>
+    public virtual double ShearShapeFactor { get; set; } = new RectangularCrossSection().ShearShapeFactor;
 
     [Symbol("δ_a")]
     public virtual Length AllowableDeflection { get; set; }
@@ -111,7 +112,7 @@ public record class FormworkSheathingLayerCheck : FormworkLayerCheck<FormworkShe
             Height = FormworkComponent.Thickness,
         };
         check.ElasticModulus = FormworkComponent.ElasticModulus ?? Pressure.Zero;
-        check.ShearStressSafetyFactor = ShearStressSafetyFactor;
+        check.ShearShapeFactor = ShearShapeFactor;
         check.AllowableBendingStress = FormworkComponent.AllowableBendingStress ?? Pressure.Zero;
         check.AllowableShearStress = FormworkComponent.AllowableShearStress ?? Pressure.Zero;
         check.AllowableDeflection = AllowableDeflection;
@@ -156,7 +157,13 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
     /// <inheritdoc cref="BeamCheck.ChecksShear"/>
     public virtual bool ChecksShear { get; set; } = true;
 
-    public virtual double ShearStressSafetyFactor { get; set; } = 1;
+    /// <inheritdoc cref="BeamCheck.ShearShapeFactor"/>
+    public virtual double ShearShapeFactor
+    {
+        get => _shearShapeFactor ?? FormworkComponent.CrossSection.ShearShapeFactor;
+        set => _shearShapeFactor = value;
+    }
+    double? _shearShapeFactor;
 
     /// <summary>The span between supports, as a <see cref="SpanBeamForm"/> beam.</summary>
     public virtual BeamCheck SpanBeamCheck => Beam(SpanBeamForm, SupportSpacing);
@@ -183,7 +190,7 @@ public record class FormworkSupportLayerCheck : FormworkLayerCheck<FormworkSuppo
         check.Length = length;
         check.CrossSection = FormworkComponent.CrossSection;
         check.ElasticModulus = FormworkComponent.ElasticModulus ?? Pressure.Zero;
-        check.ShearStressSafetyFactor = ShearStressSafetyFactor;
+        check.ShearShapeFactor = ShearShapeFactor;
         check.AllowableBendingStress = FormworkComponent.AllowableBendingStress ?? Pressure.Zero;
         check.AllowableShearStress = FormworkComponent.AllowableShearStress ?? Pressure.Zero;
         check.AllowableDeflection = FormworkComponent.AllowableDeflection;

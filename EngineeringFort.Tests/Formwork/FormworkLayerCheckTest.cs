@@ -176,6 +176,25 @@ public class FormworkLayerCheckTest
         Assert.Null(span.ShearStressCheck);
     }
 
+    [Fact]
+    public void FormworkLayerCheck_ShearShapeFactor_ShouldReachEachSpan()
+    {
+        // Arrange
+        var sheathing = Plywood() with
+        {
+            CantileverLength = Length.FromCentimeters(10),
+            ShearShapeFactor = 1.5,
+        };
+        var support = SteelJoist() with { Orientation = Orientation.Vertical, ShearShapeFactor = 1.5 };
+
+        // Act
+        var spans = sheathing.SubChecks.Concat(support.SubChecks).Cast<BeamCheck>().ToArray();
+
+        // Assert
+        Assert.Equal(4, spans.Length);
+        Assert.All(spans, span => Assert.Equal(1.5, span.ShearShapeFactor));
+    }
+
     /// <summary>The first deflection case: 1.5 cm plywood on supports 26.4 cm apart.</summary>
     static FormworkSheathingLayerCheck Plywood() => new()
     {

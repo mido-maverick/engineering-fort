@@ -8,10 +8,17 @@ public interface ICrossSection
 
     /// <summary>
     /// The area the shear force is averaged over. A solid section takes all of it — which is what
-    /// the timber checks and their shear-stress factor assume — so that is the default. A steel
+    /// <see cref="ShearShapeFactor"/> assumes of a rectangle — so that is the default. A steel
     /// shape carries its shear in the web, and overrides this with the web alone.
     /// </summary>
     Area ShearArea => CrossSectionalArea;
+
+    /// <summary>
+    /// The peak shear stress over the average on <see cref="ShearArea"/>. One unless the section says
+    /// otherwise: a steel shape's allowable stress is set against the average over its web, and a
+    /// round tube's <see cref="ShearArea"/> already allows for its peak.
+    /// </summary>
+    double ShearShapeFactor => 1;
 }
 
 /// <summary>
@@ -35,6 +42,9 @@ public record class RectangularCrossSection : ICrossSection
     public Volume SectionModulus => CalculateSectionModulus(Width, Height);
     [Symbol("I")]
     public AreaMomentOfInertia MomentOfInertia => CalculateMomentOfInertia(Width, Height);
+
+    /// <summary>The shear stress is parabolic over the depth, τmax = VQ / Ib = 1.5 V / A.</summary>
+    public double ShearShapeFactor => 1.5;
 }
 
 public record class HSection : ICrossSection

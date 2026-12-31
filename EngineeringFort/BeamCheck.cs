@@ -86,10 +86,19 @@ public record class BeamCheck : Check
         _ => new(),
     };
 
-    public virtual double ShearStressSafetyFactor { get; set; } = 1;
+    /// <summary>
+    /// What the average shear stress is multiplied by: the section's own
+    /// <see cref="ICrossSection.ShearShapeFactor"/> unless set. One checks the average.
+    /// </summary>
+    public virtual double ShearShapeFactor
+    {
+        get => _shearShapeFactor ?? CrossSection?.ShearShapeFactor ?? 1;
+        set => _shearShapeFactor = value;
+    }
+    double? _shearShapeFactor;
 
     /// <summary>
-    /// Vmax / A
+    /// Vmax / A, times <see cref="ShearShapeFactor"/>
     /// </summary>
     [Symbol("f_v")]
     public virtual Pressure MaximumShearStress
@@ -99,7 +108,7 @@ public record class BeamCheck : Check
             if (CrossSection is null) return new();
             try
             {
-                return ShearStressSafetyFactor * MaximumShearForce / CrossSection.ShearArea;
+                return ShearShapeFactor * MaximumShearForce / CrossSection.ShearArea;
             }
             catch (ArgumentException)
             {

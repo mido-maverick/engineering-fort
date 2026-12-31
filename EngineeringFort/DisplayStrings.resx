@@ -543,11 +543,11 @@
   <data name="ShearArea" xml:space="preserve">
     <value>Shear Area</value>
   </data>
+  <data name="ShearShapeFactor" xml:space="preserve">
+    <value>Shear Shape Factor</value>
+  </data>
   <data name="ShearStressCheck" xml:space="preserve">
     <value>Shear Stress Check</value>
-  </data>
-  <data name="ShearStressSafetyFactor" xml:space="preserve">
-    <value>Shear Stress Safety Factor</value>
   </data>
   <data name="SideFormworkCalculation" xml:space="preserve">
     <value>Side Formwork Calculation</value>
